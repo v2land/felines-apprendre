@@ -1,0 +1,1267 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Les Félines M15B – Apprendre à gagner / Learn to Win</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#14234B; --ice:#2E8FD6; --gold:#F2A900; --red:#C8323C;
+  --bg:#F3F7FB; --surface:#FFFFFF; --text:#14234B; --muted:#4A5878; --line:#D3DEEA;
+  --chip:#E4EEF8; --done:#1E8E5A;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C1630; --surface:#15224A; --text:#EAF1FA; --muted:#A9B8D3; --line:#2A3A68;
+    --chip:#1E2F5E; --navy:#0A1228; --done:#3CC786;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C1630; --surface:#15224A; --text:#EAF1FA; --muted:#A9B8D3; --line:#2A3A68;
+  --chip:#1E2F5E; --navy:#0A1228; --done:#3CC786; color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+[data-lang="fr"] .en, [data-lang="en"] .fr{display:none !important}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:2.3rem;font-weight:800}
+h3{font-size:1.45rem;font-weight:600;margin-top:1.4em}
+p{margin:0 0 .9em}
+a{color:var(--ice)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:#14234B}
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:#14234B;color:#fff;border-bottom:4px solid var(--ice)}
+.bar-top{display:flex;align-items:center;justify-content:space-between;padding:.55rem 1rem;gap:.5rem;max-width:1000px;margin:0 auto}
+.brand{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:1.3rem;letter-spacing:.02em}
+.brand{display:flex;align-items:center;gap:.45rem}
+.brand span{color:var(--gold)}
+.emblem{width:28px;height:28px;flex:none}
+.team{display:inline-flex !important;align-items:center;gap:.4rem}
+.team .emblem{width:22px;height:22px}
+.draft{background:var(--gold);color:#14234B;text-align:center;font-weight:700;padding:.35rem 1rem;font-size:.9rem}
+.lang{display:flex;border:2px solid #fff;border-radius:999px;overflow:hidden}
+.lang button{background:transparent;color:#fff;border:0;padding:.25rem .8rem;font-weight:700}
+.lang button[aria-pressed="true"]{background:#fff;color:#14234B}
+nav.tabs{display:flex;gap:.35rem;overflow-x:auto;padding:0 1rem .6rem;max-width:1000px;margin:0 auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;color:#cfe0f5;text-decoration:none;padding:.35rem .8rem;border-radius:6px;font-weight:600;font-size:.95rem;white-space:nowrap}
+nav.tabs a[aria-current="page"]{background:var(--gold);color:#14234B}
+
+main{max-width:1000px;margin:0 auto;padding:1.5rem 1rem 4rem}
+section.view{display:none}
+section.view.on{display:block}
+.lead{font-size:1.15rem;color:var(--muted);max-width:62ch}
+
+/* Hero: the rink */
+.hero{position:relative;background:#14234B;color:#fff;border-radius:18px;overflow:hidden;padding:2.2rem 1.4rem 1.6rem;margin-bottom:1.6rem}
+.hero svg.rinkbg{position:absolute;inset:0;width:100%;height:100%;opacity:.22;pointer-events:none}
+.hero h1{position:relative;font-size:clamp(2.8rem,10vw,5.2rem);font-weight:800;line-height:.92;margin:0 0 .5rem}
+.hero h1 .l2{color:var(--ice)} .hero h1 .l3{color:var(--gold)}
+.hero p{position:relative;max-width:46ch;color:#dbe7f6;font-size:1.1rem}
+.team{position:relative;display:inline-block;background:var(--gold);color:#14234B;font-weight:700;padding:.2rem .7rem;border-radius:6px;margin-bottom:1rem}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem}
+.door{display:block;text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--ice);border-radius:10px;padding:1rem}
+.door.gold{border-left-color:var(--gold)} .door.red{border-left-color:var(--red)}
+.door strong{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:1.4rem}
+.door small{color:var(--muted);font-size:.95rem}
+
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;margin:1rem 0}
+.tip{background:var(--chip);border-radius:10px;padding:.8rem 1rem;margin:1rem 0;border-left:5px solid var(--gold)}
+ul.clean{padding-left:1.1rem;margin:.3rem 0 1rem} ul.clean li{margin:.3rem 0}
+ol{padding-left:1.3rem} ol li{margin:.35rem 0}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:.6rem 0;overflow:hidden}
+summary{list-style:none;padding:.85rem 1rem;font-weight:700;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.3rem;line-height:1;color:var(--ice)}
+details[open] summary::after{content:"–"}
+details .in{padding:0 1rem 1rem}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .6rem}
+.meta span{background:var(--chip);border-radius:5px;padding:.1rem .5rem;font-size:.85rem;color:var(--muted)}
+
+.rinkwrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.6rem}
+.rinkwrap svg{display:block;min-width:560px;width:100%;height:auto}
+.zones{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.zones button{background:var(--chip);color:var(--text);border:2px solid transparent;border-radius:6px;padding:.3rem .7rem;font-weight:600}
+.zones button[aria-pressed="true"]{border-color:var(--gold)}
+#zoneInfo{min-height:3.2em}
+
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:420px;background:var(--surface)}
+th,td{text-align:left;padding:.5rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#14234B;color:#fff;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:1.1rem;font-weight:600}
+#lexFilter{width:100%;padding:.6rem .8rem;border:2px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;margin-bottom:.8rem}
+
+.plan{display:grid;grid-template-columns:auto 1fr;gap:.2rem .9rem;align-items:baseline}
+.plan b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:1.25rem;color:var(--ice)}
+
+.goals .cat{margin:1.2rem 0 .4rem}
+.goal{display:flex;gap:.7rem;align-items:flex-start;padding:.55rem .2rem;border-bottom:1px solid var(--line)}
+.goal input{width:22px;height:22px;accent-color:var(--done);margin-top:.15rem;flex:none}
+.goal.done span{color:var(--muted);text-decoration:line-through}
+.meter{height:12px;background:var(--chip);border-radius:999px;overflow:hidden;margin:.4rem 0 .2rem}
+.meter i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.reset{background:transparent;border:2px solid var(--line);color:var(--muted);border-radius:8px;padding:.4rem .9rem;margin-top:1rem}
+footer{color:var(--muted);font-size:.9rem;text-align:center;padding:2rem 1rem}
+.ladder{list-style:none;padding:0;margin:.6rem 0 1rem;counter-reset:lv}
+.ladder li{counter-increment:lv;position:relative;margin-left:1.1rem;padding:.2rem 0 1rem 1.9rem;border-left:3px solid var(--ice)}
+.ladder li:last-child{border-left-color:transparent}
+.ladder li::before{content:counter(lv);position:absolute;left:-1.1rem;top:0;width:2rem;height:2rem;border-radius:50%;background:#14234B;color:var(--gold);font:800 1.1rem/2rem "Barlow Condensed","Arial Narrow",sans-serif;text-align:center}
+.ladder li b{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:1.25rem;line-height:1.2}
+.ladder li > span{display:block;color:var(--muted)}
+.evalbar{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}
+.evalbar input,.evalbar select{flex:1 1 180px;padding:.55rem .8rem;border:2px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit}
+.btn{background:var(--ice);color:#fff;border:0;border-radius:8px;padding:.55rem 1rem;font-weight:700}
+.btn.ghost{background:transparent;color:var(--muted);border:2px solid var(--line)}
+.skillrow{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.5rem 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.skillrow:last-child{border-bottom:0}
+.rates{display:flex;gap:.3rem}
+.rate{width:38px;height:38px;border-radius:8px;border:2px solid var(--line);background:var(--surface);color:var(--text);font-weight:700}
+.rate[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#14234B}
+.resitem{padding:.7rem .9rem;border-radius:10px;margin:.5rem 0;background:var(--surface);border:1px solid var(--line)}
+.resitem.good{border-left:6px solid var(--done)}
+.resitem.work{border-left:6px solid var(--gold)}
+.resitem b{display:block}
+.resitem span{color:var(--muted)}
+.coachnote{display:block;text-decoration:none;color:var(--text);background:var(--surface);border:2px solid var(--gold);border-radius:12px;padding:.9rem 1.1rem;margin:0 0 1.5rem}
+.coachnote small{display:block;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+.coachnote span{display:block;font:600 1.5rem/1.2 "Barlow Condensed","Arial Narrow",sans-serif}
+.board{background:#14234B;color:#fff;border-radius:18px;padding:1.8rem 1.4rem 1.2rem;border-bottom:6px solid var(--gold);margin-bottom:.5rem}
+.kw{font:800 clamp(3.2rem,14vw,6.5rem)/.9 "Barlow Condensed","Arial Narrow",Impact,sans-serif;color:var(--gold);margin-bottom:.7rem}
+.board .msg{font-size:1.35rem;line-height:1.4;max-width:40ch;margin:0 0 .6rem}
+.board .sig{color:#9fc3ea;margin:0}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+@media (max-width:540px){.keys{grid-template-columns:1fr}}
+.key{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--ice);border-radius:12px;padding:1rem;text-align:center}
+.key .ic,.gcard .ic{display:block;font-size:2rem;line-height:1.2;margin-bottom:.3rem}
+.key b{font:600 1.3rem/1.15 "Barlow Condensed","Arial Narrow",sans-serif}
+.playtabs{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem}
+.playtabs button{background:var(--chip);color:var(--text);border:2px solid transparent;border-radius:6px;padding:.35rem .8rem;font-weight:600}
+.playtabs button[aria-pressed="true"]{border-color:var(--gold);background:var(--surface)}
+.playbox .rinkwrap svg{min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.9rem;color:var(--muted);margin:.6rem 0}
+.legend span{display:flex;align-items:center;gap:.35rem}
+.legend .dot{width:12px;height:12px;border-radius:50%;background:#2E8FD6;display:inline-block}
+.legend .xx{color:#C8323C;font-style:normal;font-weight:700}
+.legend .ln{width:22px;height:0;border-top:3px solid var(--gold);display:inline-block}
+.legend .ln.dash{border-top-style:dashed}
+.ritual{list-style:none;padding:0;margin:.4rem 0;display:flex;flex-wrap:wrap;gap:.5rem}
+.ritual li{background:var(--chip);border-radius:999px;padding:.45rem .95rem;font-weight:600}
+.boost{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:12px;padding:1rem 1.1rem;display:flex;flex-direction:column;align-items:flex-start;gap:.8rem}
+#lkBoost{font:600 1.5rem/1.25 "Barlow Condensed","Arial Narrow",sans-serif;margin:0}
+.gcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem}
+.gcard b{display:block;font:600 1.3rem/1.15 "Barlow Condensed","Arial Narrow",sans-serif;margin-bottom:.3rem}
+.gcard p{margin:0;color:var(--muted)}
+.anglewrap{max-width:420px}
+.anglewrap svg{min-width:0}
+.aboutlink{text-align:center;margin-top:1.4rem;font-weight:600}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-top">
+    <div class="brand"><svg class="emblem" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#F2A900"/><path d="M13 9 Q18 20 13 31 M20.5 7.5 Q26 20 20.5 32.5 M28 9 Q33 20 28 31" stroke="#14234B" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>Les Félines <span>M15B</span></div>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button id="bFR" aria-pressed="true">FR</button><button id="bEN" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <a href="#accueil"><span class="fr">Accueil</span><span class="en">Home</span></a>
+    <a href="#vestiaire"><span class="fr">Vestiaire</span><span class="en">Locker room</span></a>
+    <a href="#base"><span class="fr">Hockey 101</span><span class="en">Hockey 101</span></a>
+    <a href="#habiletes"><span class="fr">Habiletés</span><span class="en">Skills</span></a>
+    <a href="#patins"><span class="fr">Patins</span><span class="en">Skates</span></a>
+    <a href="#artistique"><span class="fr">De l’artistique</span><span class="en">From figure skating</span></a>
+    <a href="#gardiennes"><span class="fr">Gardiennes</span><span class="en">Goalies</span></a>
+    <a href="#strategie"><span class="fr">Stratégie</span><span class="en">Strategy</span></a>
+    <a href="#physique"><span class="fr">Physique</span><span class="en">Body</span></a>
+    <a href="#mental"><span class="fr">Mental</span><span class="en">Mind</span></a>
+    <a href="#parents"><span class="fr">Parents</span><span class="en">Parents</span></a>
+    <a href="#coachs"><span class="fr">Coachs</span><span class="en">Coaches</span></a>
+    <a href="#parcours"><span class="fr">Parcours</span><span class="en">Pathway</span></a>
+    <a href="#evaluation"><span class="fr">Évaluation</span><span class="en">Assessment</span></a>
+    <a href="#lexique"><span class="fr">Lexique</span><span class="en">Glossary</span></a>
+    <a href="#objectifs"><span class="fr">Mes objectifs</span><span class="en">My goals</span></a>
+    <a href="#apropos"><span class="fr">À propos</span><span class="en">About</span></a>
+  </nav>
+</header>
+
+<main>
+<!-- ================= ACCUEIL ================= -->
+<section class="view" id="v-accueil">
+  <div class="hero">
+    <svg class="rinkbg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect x="10" y="10" width="380" height="180" rx="50" fill="none" stroke="#fff" stroke-width="3"/>
+      <line x1="200" y1="10" x2="200" y2="190" stroke="#C8323C" stroke-width="5"/>
+      <line x1="140" y1="10" x2="140" y2="190" stroke="#2E8FD6" stroke-width="6"/>
+      <line x1="260" y1="10" x2="260" y2="190" stroke="#2E8FD6" stroke-width="6"/>
+      <circle cx="200" cy="100" r="28" fill="none" stroke="#fff" stroke-width="2"/>
+      <circle cx="80" cy="60" r="22" fill="none" stroke="#C8323C" stroke-width="2"/>
+      <circle cx="80" cy="140" r="22" fill="none" stroke="#C8323C" stroke-width="2"/>
+      <circle cx="320" cy="60" r="22" fill="none" stroke="#C8323C" stroke-width="2"/>
+      <circle cx="320" cy="140" r="22" fill="none" stroke="#C8323C" stroke-width="2"/>
+    </svg>
+    <div class="team"><svg class="emblem" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#F2A900"/><path d="M13 9 Q18 20 13 31 M20.5 7.5 Q26 20 20.5 32.5 M28 9 Q33 20 28 31" stroke="#14234B" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg><span class="fr">Les Félines M15B</span><span class="en">Les Félines M15B</span></div>
+    <h1><span class="fr">Patine.<br><span class="l2">Apprends.</span><br><span class="l3">Ensemble.</span></span><span class="en">Skate.<br><span class="l2">Learn.</span><br><span class="l3">Together.</span></span></h1>
+    <p class="fr">Tout ce qu’il faut pour progresser chaque semaine — pour les joueuses, les parents et les coachs. Rien n’est trop « de base » ici.</p>
+    <p class="en">Everything you need to get better every week — for players, parents and coaches. Nothing is too basic here.</p>
+  </div>
+
+  <a class="coachnote" href="#vestiaire"><small class="fr">Le mot du coach cette semaine</small><small class="en">Coach’s word this week</small><span id="homeMsg"></span></a>
+  <h2 class="fr">Par où commencer?</h2><h2 class="en">Where to start?</h2>
+  <div class="grid">
+    <a class="door" href="#base"><strong>Hockey 101</strong><small class="fr">La patinoire, les positions et les règles en 5 minutes.</small><small class="en">The rink, positions and rules in 5 minutes.</small></a>
+    <a class="door gold" href="#habiletes"><strong class="fr">Habiletés</strong><strong class="en">Skills</strong><small class="fr">Patin, maniement, passes, tirs, et comment pratiquer à la maison.</small><small class="en">Skating, puck handling, passing, shooting — and how to practise at home.</small></a>
+    <a class="door" href="#strategie"><strong class="fr">Stratégie</strong><strong class="en">Strategy</strong><small class="fr">Sorties de zone, échec avant, jeu défensif.</small><small class="en">Breakouts, forechecking, defensive play.</small></a>
+    <a class="door gold" href="#physique"><strong class="fr">Corps</strong><strong class="en">Body</strong><small class="fr">Entraînement hors glace, sommeil, alimentation.</small><small class="en">Off-ice training, sleep, food.</small></a>
+    <a class="door red" href="#mental"><strong class="fr">Mental</strong><strong class="en">Mind</strong><small class="fr">Confiance, gérer les erreurs, routines d’avant-match.</small><small class="en">Confidence, handling mistakes, pre-game routines.</small></a>
+    <a class="door" href="#parents"><strong class="fr">Parents</strong><strong class="en">Parents</strong><small class="fr">Équipement, aréna, le retour en auto.</small><small class="en">Gear, rink life, the car ride home.</small></a>
+    <a class="door gold" href="#coachs"><strong class="fr">Coachs</strong><strong class="en">Coaches</strong><small class="fr">Plan de pratique et exercices prêts à utiliser.</small><small class="en">Practice plan and ready-to-run drills.</small></a>
+    <a class="door red" href="#objectifs"><strong class="fr">Mes objectifs</strong><strong class="en">My goals</strong><small class="fr">Coche tes progrès, habileté par habileté.</small><small class="en">Tick off your progress, skill by skill.</small></a>
+    <a class="door" href="#patins"><strong class="fr">Patins et aiguisage</strong><strong class="en">Skates & sharpening</strong><small class="fr">Ajustement, creux de lame, techniques de patin avancées.</small><small class="en">Fit, blade hollow, advanced skating techniques.</small></a>
+    <a class="door gold" href="#artistique"><strong class="fr">De l’artistique au hockey</strong><strong class="en">Figure skating to hockey</strong><small class="fr">Les forces à garder, les habitudes à changer, le plan de 6 semaines.</small><small class="en">Strengths to keep, habits to change, the 6-week plan.</small></a>
+    <a class="door red" href="#parcours"><strong class="fr">Parcours de développement</strong><strong class="en">Development pathway</strong><small class="fr">L’arbre des habiletés niveau par niveau et les 8 étapes pour réussir.</small><small class="en">The skill tree level by level and the 8 steps to succeed.</small></a>
+    <a class="door" href="#evaluation"><strong class="fr">Forces et faiblesses</strong><strong class="en">Strengths & weaknesses</strong><small class="fr">Observer chaque joueuse, l’outil de profil et comment utiliser ses forces.</small><small class="en">Observe each player, the profile tool, and how to use her strengths.</small></a>
+    <a class="door gold" href="#gardiennes"><strong class="fr">Gardiennes</strong><strong class="en">Goalies</strong><small class="fr">L’angle, les 6 fondamentaux, le reset après un but.</small><small class="en">Angles, the 6 fundamentals, the reset after a goal.</small></a>
+  </div>
+
+  <div class="tip">
+    <p class="fr"><b>Les 3 valeurs de l’équipe :</b> effort à chaque présence, respect (coéquipières, arbitres, adversaires), et plaisir. Le talent se développe; l’effort se choisit.</p>
+    <p class="en"><b>The team’s 3 values:</b> effort every shift, respect (teammates, refs, opponents), and fun. Talent grows; effort is a choice.</p>
+  </div>
+  <p class="aboutlink"><a href="#apropos"><span class="fr">À propos de ce site →</span><span class="en">About this site →</span></a></p>
+</section>
+
+<!-- ================= HOCKEY 101 ================= -->
+<section class="view" id="v-base">
+  <h2>Hockey 101</h2>
+  <p class="lead fr">Touche une zone de la patinoire pour voir à quoi elle sert.</p>
+  <p class="lead en">Tap a part of the rink to see what it’s for.</p>
+
+  <div class="rinkwrap">
+    <svg viewBox="0 0 600 260" role="img" aria-label="Patinoire / Rink">
+      <rect x="6" y="6" width="588" height="248" rx="70" fill="#F7FBFF" stroke="#14234B" stroke-width="3"/>
+      <rect id="zA" x="8" y="8" width="196" height="244" fill="#C8323C" opacity="0" />
+      <rect id="zN" x="210" y="8" width="180" height="244" fill="#2E8FD6" opacity="0"/>
+      <rect id="zO" x="396" y="8" width="196" height="244" fill="#1E8E5A" opacity="0"/>
+      <path id="zS" d="M545 130 L470 95 L470 165 Z" fill="#F2A900" opacity="0"/>
+      <line x1="40" y1="12" x2="40" y2="248" stroke="#C8323C" stroke-width="2"/>
+      <line x1="560" y1="12" x2="560" y2="248" stroke="#C8323C" stroke-width="2"/>
+      <line x1="207" y1="6" x2="207" y2="254" stroke="#2E8FD6" stroke-width="8"/>
+      <line x1="393" y1="6" x2="393" y2="254" stroke="#2E8FD6" stroke-width="8"/>
+      <line x1="300" y1="6" x2="300" y2="254" stroke="#C8323C" stroke-width="5"/>
+      <circle cx="300" cy="130" r="38" fill="none" stroke="#2E8FD6" stroke-width="2"/>
+      <circle cx="105" cy="75" r="32" fill="none" stroke="#C8323C" stroke-width="2"/>
+      <circle cx="105" cy="185" r="32" fill="none" stroke="#C8323C" stroke-width="2"/>
+      <circle cx="495" cy="75" r="32" fill="none" stroke="#C8323C" stroke-width="2"/>
+      <circle cx="495" cy="185" r="32" fill="none" stroke="#C8323C" stroke-width="2"/>
+      <rect x="28" y="118" width="12" height="24" fill="none" stroke="#14234B" stroke-width="2"/>
+      <rect x="560" y="118" width="12" height="24" fill="none" stroke="#14234B" stroke-width="2"/>
+      <path d="M40 112 A20 20 0 0 1 40 148" fill="#BFE0F7" stroke="#C8323C" stroke-width="1.5" transform="scale(-1,1) translate(-80,0)"/>
+      <path d="M560 112 A20 20 0 0 0 560 148" fill="#BFE0F7" stroke="#C8323C" stroke-width="1.5"/>
+      <text x="105" y="20" font-size="13" text-anchor="middle" fill="#14234B" font-family="sans-serif" font-weight="700" class="fr">Zone défensive</text>
+      <text x="105" y="20" font-size="13" text-anchor="middle" fill="#14234B" font-family="sans-serif" font-weight="700" class="en">Defensive zone</text>
+      <text x="300" y="20" font-size="13" text-anchor="middle" fill="#14234B" font-family="sans-serif" font-weight="700" class="fr">Zone neutre</text>
+      <text x="300" y="20" font-size="13" text-anchor="middle" fill="#14234B" font-family="sans-serif" font-weight="700" class="en">Neutral zone</text>
+      <text x="495" y="20" font-size="13" text-anchor="middle" fill="#14234B" font-family="sans-serif" font-weight="700" class="fr">Zone offensive</text>
+      <text x="495" y="20" font-size="13" text-anchor="middle" fill="#14234B" font-family="sans-serif" font-weight="700" class="en">Offensive zone</text>
+      <text x="300" y="248" font-size="11" text-anchor="middle" fill="#C8323C" font-family="sans-serif" class="fr">ligne rouge</text>
+      <text x="300" y="248" font-size="11" text-anchor="middle" fill="#C8323C" font-family="sans-serif" class="en">red line</text>
+    </svg>
+  </div>
+  <div class="zones" id="zoneBtns">
+    <button data-z="zA"><span class="fr">Zone défensive</span><span class="en">Defensive zone</span></button>
+    <button data-z="zN"><span class="fr">Zone neutre</span><span class="en">Neutral zone</span></button>
+    <button data-z="zO"><span class="fr">Zone offensive</span><span class="en">Offensive zone</span></button>
+    <button data-z="zS"><span class="fr">L’enclave</span><span class="en">The slot</span></button>
+  </div>
+  <div class="box" id="zoneInfo">
+    <div data-info="none"><p class="fr">Choisis une zone ci-dessus.</p><p class="en">Pick a zone above.</p></div>
+    <div data-info="zA" hidden><p class="fr">Notre filet. Objectif : récupérer la rondelle et la sortir vite (la « sortie de zone »). On protège l’enclave devant la gardienne.</p><p class="en">Our net. Goal: win the puck back and get it out fast (the “breakout”). Protect the slot in front of our goalie.</p></div>
+    <div data-info="zN" hidden><p class="fr">Entre les deux lignes bleues. On y traverse avec vitesse et de bonnes passes. Perdre la rondelle ici = contre-attaque dangereuse.</p><p class="en">Between the two blue lines. Cross it with speed and clean passes. Losing the puck here = dangerous counter-attack.</p></div>
+    <div data-info="zO" hidden><p class="fr">Le filet adverse. On lance, on va au filet pour les retours, et on garde la rondelle en zone. Attention au hors-jeu à la ligne bleue.</p><p class="en">The other team’s net. Shoot, crash the net for rebounds, keep the puck in. Watch for offside at the blue line.</p></div>
+    <div data-info="zS" hidden><p class="fr">La zone payante devant le filet, entre les cercles de mise au jeu. La plupart des buts viennent d’ici. En défense, on la protège; en attaque, on veut y aller.</p><p class="en">The high-scoring area in front of the net, between the faceoff circles. Most goals come from here. On defence, guard it; on offence, get to it.</p></div>
+  </div>
+
+  <h3 class="fr">Sur la glace : 6 joueuses par équipe</h3><h3 class="en">On the ice: 6 players per team</h3>
+  <div class="fr"><ul class="clean">
+    <li><b>Gardienne</b> — arrête les tirs; dirige la défense avec sa voix.</li>
+    <li><b>2 défenseures</b> — protègent le filet, font la première passe, tirent de la pointe (ligne bleue).</li>
+    <li><b>3 avants</b> : une <b>centre</b> (mises au jeu, aide partout) et deux <b>ailières</b> (gauche et droite, souvent le long de la bande).</li>
+  </ul></div>
+  <div class="en"><ul class="clean">
+    <li><b>Goalie</b> — stops shots; directs the defence with her voice.</li>
+    <li><b>2 defence</b> — protect the net, make the first pass, shoot from the point (blue line).</li>
+    <li><b>3 forwards</b>: a <b>centre</b> (faceoffs, helps everywhere) and two <b>wingers</b> (left and right, often along the boards).</li>
+  </ul></div>
+
+  <h3 class="fr">Les règles qu’on entend le plus</h3><h3 class="en">The rules you’ll hear most</h3>
+  <details><summary><span class="fr">Hors-jeu</span><span class="en">Offside</span></summary><div class="in">
+    <p class="fr">Une attaquante ne peut pas entrer dans la zone offensive avant la rondelle. Les deux patins doivent être derrière la ligne bleue quand la rondelle la traverse. Sinon : arrêt du jeu et mise au jeu.</p>
+    <p class="en">An attacking player can’t enter the offensive zone ahead of the puck. Both skates must be behind the blue line when the puck crosses it. Otherwise: whistle and faceoff.</p></div></details>
+  <details><summary><span class="fr">Dégagement refusé</span><span class="en">Icing</span></summary><div class="in">
+    <p class="fr">Lancer la rondelle de son côté de la ligne rouge jusqu’au-delà de la ligne des buts adverse, sans que personne la touche. La mise au jeu revient dans ta zone défensive. (Permis quand ton équipe est en désavantage numérique.)</p>
+    <p class="en">Shooting the puck from your side of the red line all the way past the other team’s goal line, untouched. The faceoff comes back to your defensive zone. (Allowed when your team is short-handed.)</p></div></details>
+  <details><summary><span class="fr">Punitions</span><span class="en">Penalties</span></summary><div class="in">
+    <p class="fr">Une punition mineure = 2 minutes au banc des pénalités. L’autre équipe joue avec une joueuse de plus : c’est l’<b>avantage numérique</b>. Exemples : accrocher, faire trébucher, bâton élevé, rudesse, mise en échec.</p>
+    <p class="en">A minor penalty = 2 minutes in the box. The other team has an extra player: the <b>power play</b>. Examples: hooking, tripping, high-sticking, roughing, body checking.</p></div></details>
+  <details><summary><span class="fr">Pas de mise en échec</span><span class="en">No body checking</span></summary><div class="in">
+    <p class="fr">Au hockey féminin, la mise en échec est interdite. Le jeu repose sur le patin, le positionnement, le bâton et l’intelligence de jeu. Le contact incident (en luttant pour la rondelle) arrive, mais frapper une joueuse = punition.</p>
+    <p class="en">In girls’ and women’s hockey, body checking is not allowed. The game is about skating, positioning, stick work and hockey sense. Incidental contact (battling for the puck) happens, but hitting a player = penalty.</p></div></details>
+  <details><summary><span class="fr">Le déroulement d’un match</span><span class="en">How a game flows</span></summary><div class="in">
+    <p class="fr">3 périodes. Chaque match commence par une mise au jeu au centre. Les trios changent souvent (présences de 30 à 45 secondes), parfois pendant que le jeu continue : c’est un « changement à la volée ».</p>
+    <p class="en">3 periods. Every game starts with a centre-ice faceoff. Lines change often (30–45 second shifts), sometimes while play continues: a “change on the fly”.</p></div></details>
+  <p class="fr" style="color:var(--muted);font-size:.95rem">La durée des périodes et certains détails varient selon la ligue et le tournoi — vérifie avec ton entraîneur ou Hockey Québec.</p>
+  <p class="en" style="color:var(--muted);font-size:.95rem">Period length and some details vary by league and tournament — check with your coach or Hockey Québec.</p>
+</section>
+
+<!-- ================= HABILETÉS ================= -->
+<section class="view" id="v-habiletes">
+  <h2 class="fr">Les habiletés</h2><h2 class="en">Skills</h2>
+  <p class="lead fr">Le patin est la base de tout. Une joueuse qui patine bien a plus de temps pour tout le reste.</p>
+  <p class="lead en">Skating is the foundation. A player who skates well has more time for everything else.</p>
+
+  <details open><summary><span class="fr">1. Le patin</span><span class="en">1. Skating</span></summary><div class="in">
+    <div class="fr"><ul class="clean">
+      <li><b>Posture :</b> genoux pliés (« assise sur une chaise »), dos droit, tête haute, poids sur le milieu de la lame.</li>
+      <li><b>Poussée :</b> pousse vers le côté, jambe complètement allongée, et ramène le patin sous toi.</li>
+      <li><b>Croisés :</b> avant et arrière, dans les deux sens — c’est ce qui donne la vitesse dans les virages.</li>
+      <li><b>Arrêts :</b> arrêt complet des deux côtés. Arrêter et repartir vite bat la vitesse pure.</li>
+      <li><b>Pivots :</b> passer de l’avant à l’arrière sans perdre de vitesse (essentiel en défense).</li>
+    </ul></div>
+    <div class="en"><ul class="clean">
+      <li><b>Stance:</b> knees bent (“sitting on a chair”), back straight, head up, weight on the middle of the blade.</li>
+      <li><b>Stride:</b> push out to the side, full leg extension, bring the skate back under you.</li>
+      <li><b>Crossovers:</b> forwards and backwards, both directions — that’s where speed in turns comes from.</li>
+      <li><b>Stops:</b> full stops on both sides. Stopping and starting fast beats pure speed.</li>
+      <li><b>Pivots:</b> forwards to backwards without losing speed (key for defence).</li>
+    </ul></div>
+  </div></details>
+
+  <details><summary><span class="fr">2. Maniement de rondelle</span><span class="en">2. Puck handling</span></summary><div class="in">
+    <div class="fr"><ul class="clean">
+      <li>Mains écartées d’environ 30 cm, main du haut qui guide, main du bas souple.</li>
+      <li>Rondelle au milieu de la palette, <b>tête haute</b> : sentir la rondelle, regarder le jeu.</li>
+      <li>Larges et étroits, devant et sur le côté; protège la rondelle avec ton corps.</li>
+    </ul></div>
+    <div class="en"><ul class="clean">
+      <li>Hands about 30 cm apart, top hand guides, bottom hand relaxed.</li>
+      <li>Puck in the middle of the blade, <b>head up</b>: feel the puck, see the play.</li>
+      <li>Wide and narrow, in front and to the side; protect the puck with your body.</li>
+    </ul></div>
+    <div class="tip"><p class="fr"><b>À la maison :</b> 10 minutes par jour avec une balle de hockey-balle sur une surface lisse. En regardant la télé = tête haute automatique!</p><p class="en"><b>At home:</b> 10 minutes a day with a street-hockey ball on a smooth surface. Do it while watching TV = automatic head-up practice!</p></div>
+  </div></details>
+
+  <details><summary><span class="fr">3. Passes et réceptions</span><span class="en">3. Passing and receiving</span></summary><div class="in">
+    <div class="fr"><ul class="clean">
+      <li>Passe sur la palette de ta coéquipière, ou devant elle si elle patine.</li>
+      <li>Balaie la rondelle (pas de coup sec), finis avec la palette pointée vers la cible.</li>
+      <li>Recevoir : palette sur la glace, « coussin » en reculant légèrement les mains.</li>
+      <li>Parle! « J’suis là! », « Seule! », « Derrière! »</li>
+    </ul></div>
+    <div class="en"><ul class="clean">
+      <li>Pass to your teammate’s blade, or in front of her if she’s moving.</li>
+      <li>Sweep the puck (no slap), follow through with the blade pointing at the target.</li>
+      <li>Receiving: blade on the ice, “cushion” the puck by giving with your hands.</li>
+      <li>Talk! “Here!”, “Open!”, “Behind you!”</li>
+    </ul></div>
+  </div></details>
+
+  <details><summary><span class="fr">4. Les tirs</span><span class="en">4. Shooting</span></summary><div class="in">
+    <div class="fr"><ul class="clean">
+      <li><b>Lancer du poignet</b> — le plus utile : précis et rapide. Transfert du poids de la jambe arrière à l’avant, poignets qui roulent.</li>
+      <li><b>Lancer du revers</b> — surprend souvent les gardiennes.</li>
+      <li><b>Lancer frappé</b> — puissant mais lent à préparer; surtout pour les défenseures.</li>
+      <li>Vise : bas du bâton (côté), haut du gant. Un tir au filet vaut mieux qu’un tir parfait raté — les retours font des buts.</li>
+    </ul></div>
+    <div class="en"><ul class="clean">
+      <li><b>Wrist shot</b> — the most useful: accurate and quick. Shift weight from back leg to front, roll the wrists.</li>
+      <li><b>Backhand</b> — often surprises goalies.</li>
+      <li><b>Slapshot</b> — powerful but slow to set up; mostly for defence.</li>
+      <li>Aim: low blocker side, high glove. A shot on net beats a perfect shot that misses — rebounds score goals.</li>
+    </ul></div>
+    <div class="tip"><p class="fr"><b>Défi maison :</b> 50 lancers par jour sur une planche de tir avec un filet. En 3 mois, c’est des milliers de répétitions.</p><p class="en"><b>Home challenge:</b> 50 shots a day on a shooting pad with a net. In 3 months that’s thousands of reps.</p></div>
+  </div></details>
+
+  <details><summary><span class="fr">5. Sens du jeu</span><span class="en">5. Hockey sense</span></summary><div class="in">
+    <div class="fr"><ul class="clean">
+      <li><b>Épaule-check :</b> regarde par-dessus ton épaule avant de recevoir la rondelle. Savoir avant de recevoir.</li>
+      <li><b>Sans la rondelle :</b> 95 % du match, tu ne l’as pas. Bouge vers les espaces libres.</li>
+      <li><b>Bâton sur la glace</b> : en attaque pour recevoir, en défense pour couper les passes.</li>
+      <li>Regarde des matchs de la LPHF (PWHL) : observe une seule joueuse pendant une présence complète.</li>
+    </ul></div>
+    <div class="en"><ul class="clean">
+      <li><b>Shoulder check:</b> look over your shoulder before getting the puck. Know before you receive.</li>
+      <li><b>Without the puck:</b> 95% of the game you don’t have it. Move to open ice.</li>
+      <li><b>Stick on the ice</b>: on offence to receive, on defence to cut off passes.</li>
+      <li>Watch PWHL games: follow one single player for a whole shift.</li>
+    </ul></div>
+  </div></details>
+
+  <details><summary><span class="fr">Gardiennes</span><span class="en">Goalies</span></summary><div class="in">
+    <div class="fr"><ul class="clean">
+      <li>Position de base équilibrée, mains devant, toujours face à la rondelle.</li>
+      <li>Déplacements latéraux (« t-push », glissades) et papillon : la base du style moderne.</li>
+      <li>Contrôle des retours : diriger la rondelle vers les coins.</li>
+      <li>La force mentale compte double : un but accordé, on reset et on passe au prochain tir.</li>
+    </ul></div>
+    <div class="en"><ul class="clean">
+      <li>Balanced ready stance, hands in front, always square to the puck.</li>
+      <li>Lateral movement (t-push, shuffles) and butterfly: the base of the modern style.</li>
+      <li>Rebound control: steer the puck to the corners.</li>
+      <li>Mental strength counts double: goal against, reset, next shot.</li>
+    </ul></div>
+  </div></details>
+</section>
+
+<!-- ================= STRATÉGIE ================= -->
+<section class="view" id="v-strategie">
+  <h2 class="fr">Stratégie d’équipe</h2><h2 class="en">Team strategy</h2>
+  <p class="lead fr">Les systèmes de votre coach ont priorité. Voici les idées de base que presque toutes les équipes utilisent.</p>
+  <p class="lead en">Your coach’s systems come first. These are the basics almost every team uses.</p>
+
+  <details open><summary><span class="fr">Sortie de zone</span><span class="en">Breakout</span></summary><div class="in">
+    <ol class="fr">
+      <li>La défenseure récupère la rondelle derrière le filet, tête haute.</li>
+      <li>L’ailière du côté de la rondelle se place le long de la bande, près de la ligne des mises au jeu (« hash marks »).</li>
+      <li>La centre vient en soutien bas, au milieu.</li>
+      <li>L’autre ailière s’étire vers la zone neutre.</li>
+      <li>Option simple sous pression : la rondelle le long de la bande, hors de la zone. Jamais au centre devant notre filet!</li>
+    </ol>
+    <ol class="en">
+      <li>The defender gets the puck behind the net, head up.</li>
+      <li>The strong-side winger sets up on the boards near the faceoff hash marks.</li>
+      <li>The centre comes back low, in the middle, for support.</li>
+      <li>The weak-side winger stretches into the neutral zone.</li>
+      <li>Under pressure: chip it up the boards and out. Never through the middle in front of our net!</li>
+    </ol>
+  </div></details>
+
+  <details><summary><span class="fr">Échec avant (1-2-2)</span><span class="en">Forecheck (1-2-2)</span></summary><div class="in">
+    <p class="fr">Une joueuse met de la pression sur la rondelle et force l’adversaire d’un côté. Deux autres coupent les passes le long des bandes. Les deux défenseures restent à la ligne bleue, prêtes à reculer. Simple, sécuritaire, et ça crée des revirements.</p>
+    <p class="en">One player pressures the puck and forces the opponent to one side. Two others take away passes along the boards. Both defenders hold the blue line, ready to back up. Simple, safe, and it creates turnovers.</p>
+  </div></details>
+
+  <details><summary><span class="fr">Jeu défensif</span><span class="en">Defensive play</span></summary><div class="in">
+    <div class="fr"><ul class="clean">
+      <li><b>Protège l’enclave</b> en premier : entre l’adversaire et le filet, toujours.</li>
+      <li>Bâton sur la glace dans les lignes de passe.</li>
+      <li>Une défenseure devant le filet, une dans le coin avec la rondelle; les avants couvrent les pointes.</li>
+      <li>Une fois la rondelle gagnée : sors-la, ne la garde pas trop longtemps.</li>
+    </ul></div>
+    <div class="en"><ul class="clean">
+      <li><b>Protect the slot</b> first: always between the opponent and the net.</li>
+      <li>Stick on the ice in passing lanes.</li>
+      <li>One defender in front of the net, one in the corner on the puck; forwards cover the points.</li>
+      <li>Once you win it: move it out, don’t hold on too long.</li>
+    </ul></div>
+  </div></details>
+
+  <details><summary><span class="fr">Jeu offensif</span><span class="en">Offensive play</span></summary><div class="in">
+    <div class="fr"><ul class="clean">
+      <li><b>Lance au filet!</b> Les retours créent le chaos et les buts.</li>
+      <li>Une joueuse devant le filet pour bloquer la vue de la gardienne et prendre les retours.</li>
+      <li>Le « cycle » : garder la rondelle en mouvement le long de la bande, dans les coins, jusqu’à ce qu’une ouverture apparaisse.</li>
+      <li>Tir de la pointe avec du trafic devant = très efficace à ce niveau.</li>
+    </ul></div>
+    <div class="en"><ul class="clean">
+      <li><b>Shoot the puck!</b> Rebounds create chaos and goals.</li>
+      <li>One player at the net front to screen the goalie and take rebounds.</li>
+      <li>The “cycle”: keep the puck moving along the boards and corners until an opening appears.</li>
+      <li>Point shot with traffic in front = very effective at this level.</li>
+    </ul></div>
+  </div></details>
+
+  <details><summary><span class="fr">Unités spéciales</span><span class="en">Special teams</span></summary><div class="in">
+    <p class="fr"><b>Avantage numérique :</b> fais circuler la rondelle vite pour déplacer la défense; le tir viendra. <b>Désavantage numérique :</b> reste compacte en « boîte », protège le centre, dégage la rondelle dès que possible.</p>
+    <p class="en"><b>Power play:</b> move the puck fast to shift the defence; the shot will come. <b>Penalty kill:</b> stay compact in a “box”, protect the middle, clear the puck whenever you can.</p>
+  </div></details>
+
+  <details><summary><span class="fr">Changements de trio</span><span class="en">Line changes</span></summary><div class="in">
+    <p class="fr">Présences courtes (30–45 s) = jambes fraîches. On change quand la rondelle est en zone offensive ou bien dégagée, jamais en pleine contre-attaque adverse. Patine jusqu’au banc, ne flâne pas.</p>
+    <p class="en">Short shifts (30–45 s) = fresh legs. Change when the puck is deep in the offensive zone or cleared, never during the other team’s rush. Skate hard to the bench, don’t coast.</p>
+  </div></details>
+</section>
+
+<!-- ================= PHYSIQUE ================= -->
+<section class="view" id="v-physique">
+  <h2 class="fr">Le corps d’une athlète</h2><h2 class="en">An athlete’s body</h2>
+  <p class="lead fr">À 13–14 ans, on bâtit la base : mouvement, coordination, force avec le poids du corps. Pas besoin de poids lourds.</p>
+  <p class="lead en">At 13–14, you build the base: movement, coordination, bodyweight strength. No heavy weights needed.</p>
+
+  <h3 class="fr">Hors glace — 20 minutes, 3 fois par semaine</h3><h3 class="en">Off-ice — 20 minutes, 3 times a week</h3>
+  <div class="box plan">
+    <b>5′</b><span class="fr">Échauffement : corde à sauter, genoux hauts, fentes en marchant.</span><span class="en">Warm-up: jump rope, high knees, walking lunges.</span>
+    <b>5′</b><span class="fr">Agilité : échelle au sol, sauts latéraux, départs explosifs.</span><span class="en">Agility: ladder, lateral hops, explosive starts.</span>
+    <b>5′</b><span class="fr">Force : squats, fentes latérales (« patineuse »), ponts fessiers.</span><span class="en">Strength: squats, lateral lunges (“skater”), glute bridges.</span>
+    <b>5′</b><span class="fr">Tronc : planches avant et côté, « dead bug ». Puis étirements des hanches.</span><span class="en">Core: front and side planks, dead bugs. Then hip stretches.</span>
+  </div>
+  <p class="fr">Faire d’autres sports (soccer, course, vélo, natation) aide vraiment : moins de blessures d’usure, plus d’athlétisme.</p>
+  <p class="en">Playing other sports (soccer, running, biking, swimming) truly helps: fewer overuse injuries, more athleticism.</p>
+
+  <h3 class="fr">Sommeil</h3><h3 class="en">Sleep</h3>
+  <p class="fr">Les ados ont besoin de 8 à 10 heures. C’est pendant le sommeil que le corps récupère et que le cerveau enregistre les nouvelles habiletés. Écrans fermés 30–60 minutes avant le dodo.</p>
+  <p class="en">Teens need 8 to 10 hours. Sleep is when the body recovers and the brain locks in new skills. Screens off 30–60 minutes before bed.</p>
+
+  <h3 class="fr">Manger pour performer</h3><h3 class="en">Eating to perform</h3>
+  <div class="tblwrap"><table>
+    <tr><th class="fr">Quand</th><th class="en">When</th><th class="fr">Quoi</th><th class="en">What</th></tr>
+    <tr><td class="fr">3–4 h avant</td><td class="en">3–4 h before</td><td class="fr">Vrai repas : pâtes ou riz, poulet ou œufs, légumes.</td><td class="en">Real meal: pasta or rice, chicken or eggs, veggies.</td></tr>
+    <tr><td class="fr">~1 h avant</td><td class="en">~1 h before</td><td class="fr">Petite collation : banane, barre tendre, rôtie.</td><td class="en">Small snack: banana, granola bar, toast.</td></tr>
+    <tr><td class="fr">Pendant</td><td class="en">During</td><td class="fr">De l’eau, par petites gorgées, entre les présences.</td><td class="en">Water, small sips between shifts.</td></tr>
+    <tr><td class="fr">Après</td><td class="en">After</td><td class="fr">Glucides + protéines : lait au chocolat, yogourt et fruits, sandwich.</td><td class="en">Carbs + protein: chocolate milk, yogurt and fruit, a sandwich.</td></tr>
+  </table></div>
+  <p class="fr" style="color:var(--muted);font-size:.95rem">Évite les boissons énergisantes. En tournoi, prévois une glacière avec collations et eau.</p>
+  <p class="en" style="color:var(--muted);font-size:.95rem">Avoid energy drinks. At tournaments, bring a cooler with snacks and water.</p>
+
+  <h3 class="fr">Blessures et commotions</h3><h3 class="en">Injuries and concussions</h3>
+  <p class="fr">Mal de tête, étourdissements, nausée, vision floue, « pas dans son assiette » après un coup? <b>On sort du jeu, on ne revient pas ce jour-là</b>, et on consulte un médecin. Le retour se fait par étapes, avec l’accord médical.</p>
+  <p class="en">Headache, dizziness, nausea, blurry vision, “just not right” after a hit? <b>Out of the game, no return that day</b>, and see a doctor. Return happens in steps, with medical clearance.</p>
+</section>
+
+<!-- ================= MENTAL ================= -->
+<section class="view" id="v-mental">
+  <h2 class="fr">La tête d’une championne</h2><h2 class="en">A champion’s mind</h2>
+  <p class="lead fr">Les meilleures joueuses ne sont pas celles qui ne font pas d’erreurs. Ce sont celles qui rebondissent le plus vite.</p>
+  <p class="lead en">The best players aren’t the ones who never make mistakes. They’re the ones who bounce back fastest.</p>
+
+  <h3 class="fr">Le « reset » de la prochaine présence</h3><h3 class="en">The next-shift reset</h3>
+  <div class="box">
+    <p class="fr">Erreur? But accordé? Au banc : 1) une grande respiration, 2) tape ton bâton une fois sur la glace pour « effacer », 3) dis-toi un mot-clé : « Prochaine! ». L’erreur reste derrière.</p>
+    <p class="en">Mistake? Goal against? On the bench: 1) one big breath, 2) tap your stick once on the ice to “erase” it, 3) say a cue word: “Next!”. The mistake stays behind.</p>
+  </div>
+
+  <h3 class="fr">Respiration en boîte</h3><h3 class="en">Box breathing</h3>
+  <p class="fr">Inspire 4 secondes, retiens 4, expire 4, retiens 4. Répète 3–4 fois avant le match ou quand le stress monte. Ça calme le cœur et les mains.</p>
+  <p class="en">Breathe in 4 seconds, hold 4, out 4, hold 4. Repeat 3–4 times before the game or when stress rises. It calms the heart and the hands.</p>
+
+  <h3 class="fr">Routine d’avant-match</h3><h3 class="en">Pre-game routine</h3>
+  <ul class="clean fr">
+    <li>Toujours la même : musique, échauffement, ordre pour mettre l’équipement. La routine dit au cerveau : « c’est l’heure ».</li>
+    <li><b>Visualisation</b> 2 minutes : vois-toi faire une belle passe, un bon arrêt, un départ rapide.</li>
+    <li>Choisis <b>un</b> objectif d’effort pour le match (« gagner mes batailles le long de la bande »), pas un résultat.</li>
+  </ul>
+  <ul class="clean en">
+    <li>Keep it the same: music, warm-up, the order you put gear on. Routine tells the brain “it’s time”.</li>
+    <li><b>Visualisation</b> 2 minutes: see yourself make a great pass, a big save, a fast start.</li>
+    <li>Pick <b>one</b> effort goal for the game (“win my battles on the boards”), not a result.</li>
+  </ul>
+
+  <h3 class="fr">Le langage intérieur</h3><h3 class="en">Self-talk</h3>
+  <div class="tblwrap"><table>
+    <tr><th class="fr">Au lieu de…</th><th class="en">Instead of…</th><th class="fr">Dis-toi…</th><th class="en">Say…</th></tr>
+    <tr><td class="fr">« Je suis nulle. »</td><td class="en">“I’m terrible.”</td><td class="fr">« Je ne l’ai pas <b>encore</b>. »</td><td class="en">“I don’t have it <b>yet</b>.”</td></tr>
+    <tr><td class="fr">« Faut pas que je rate. »</td><td class="en">“Don’t miss.”</td><td class="fr">« Vise le coin. »</td><td class="en">“Pick the corner.”</td></tr>
+    <tr><td class="fr">« Elles sont meilleures. »</td><td class="en">“They’re better.”</td><td class="fr">« Je peux gagner ma prochaine bataille. »</td><td class="en">“I can win my next battle.”</td></tr>
+  </table></div>
+
+  <h3 class="fr">L’équipe avant tout</h3><h3 class="en">Team first</h3>
+  <p class="fr">Encourage sur le banc, tape les jambières de ta gardienne, félicite la passe qui a mené au but. Une équipe où les joueuses se sentent bien ensemble joue plus fort. Si quelque chose ne va pas (stress, conflit, envie d’arrêter), parles-en à un adulte de confiance.</p>
+  <p class="en">Cheer on the bench, tap your goalie’s pads, celebrate the pass that led to the goal. A team where players feel good together plays harder. If something’s wrong (stress, conflict, wanting to quit), talk to a trusted adult.</p>
+</section>
+
+<!-- ================= PARENTS ================= -->
+<section class="view" id="v-parents">
+  <h2 class="fr">Guide des parents</h2><h2 class="en">Parents’ guide</h2>
+  <p class="lead fr">Notre rôle : soutenir, conduire, encourager. Le coaching, on le laisse aux coachs.</p>
+  <p class="lead en">Our job: support, drive, cheer. Coaching, we leave to the coaches.</p>
+
+  <h3 class="fr">Le retour en auto</h3><h3 class="en">The car ride home</h3>
+  <div class="tip">
+    <p class="fr">La phrase la plus puissante : <b>« J’ai adoré te regarder jouer. »</b> Puis on attend. Si elle veut parler du match, elle le fera. Évite l’analyse jeu par jeu à chaud — même si tu as raison.</p>
+    <p class="en">The most powerful sentence: <b>“I loved watching you play.”</b> Then wait. If she wants to talk about the game, she will. Skip the play-by-play breakdown right after — even if you’re right.</p>
+  </div>
+
+  <h3 class="fr">Dans les estrades</h3><h3 class="en">In the stands</h3>
+  <ul class="clean fr">
+    <li>Encourage toute l’équipe, pas seulement ta fille.</li>
+    <li>Pas de consignes criées (« Lance! », « Passe! ») : elle entend déjà son coach.</li>
+    <li>Les arbitres sont souvent des ados aussi. Zéro commentaire.</li>
+  </ul>
+  <ul class="clean en">
+    <li>Cheer for the whole team, not just your daughter.</li>
+    <li>No shouted instructions (“Shoot!”, “Pass!”): she already hears her coach.</li>
+    <li>Refs are often teenagers too. Zero comments.</li>
+  </ul>
+
+  <h3 class="fr">Parler au coach : la règle des 24 heures</h3><h3 class="en">Talking to the coach: the 24-hour rule</h3>
+  <p class="fr">Une question sur le temps de glace ou un choix d’équipe? Attends 24 heures après le match, puis demande un moment calme. Encourage d’abord ta fille à poser la question elle-même — c’est une belle habileté de vie.</p>
+  <p class="en">A question about ice time or a team decision? Wait 24 hours after the game, then ask for a calm moment. First, encourage your daughter to ask herself — it’s a great life skill.</p>
+
+  <h3 class="fr">Équipement — la liste</h3><h3 class="en">Gear — the checklist</h3>
+  <div class="tblwrap"><table>
+    <tr><th class="fr">Pièce</th><th class="en">Item</th><th class="fr">Conseil</th><th class="en">Tip</th></tr>
+    <tr><td class="fr">Casque + grille complète</td><td class="en">Helmet + full cage</td><td class="fr">Certifié, bien ajusté, vérifier la date.</td><td class="en">Certified, snug, check the date.</td></tr>
+    <tr><td class="fr">Protège-cou</td><td class="en">Neck guard</td><td class="fr">Obligatoire au Québec.</td><td class="en">Mandatory in Québec.</td></tr>
+    <tr><td class="fr">Protège-dents</td><td class="en">Mouthguard</td><td class="fr">Fortement recommandé; vérifier les règles de la ligue.</td><td class="en">Strongly recommended; check league rules.</td></tr>
+    <tr><td class="fr">Épaulettes, coudières</td><td class="en">Shoulder & elbow pads</td><td class="fr">Mobilité avant tout.</td><td class="en">Mobility first.</td></tr>
+    <tr><td class="fr">Gants</td><td class="en">Gloves</td><td class="fr">Faire sécher après chaque utilisation.</td><td class="en">Air them out after every use.</td></tr>
+    <tr><td class="fr">Culottes, jambières</td><td class="en">Pants, shin guards</td><td class="fr">Jambière : le genou au centre de la coquille.</td><td class="en">Shin guard: knee centred in the cap.</td></tr>
+    <tr><td class="fr">Protecteur pelvien (féminin)</td><td class="en">Pelvic protector (jill)</td><td class="fr">Modèle féminin.</td><td class="en">Female-specific model.</td></tr>
+    <tr><td class="fr">Patins</td><td class="en">Skates</td><td class="fr">Le talon bien calé. Aiguisage régulier (environ aux 8–10 h de glace).</td><td class="en">Heel locked in. Sharpen regularly (roughly every 8–10 hours of ice).</td></tr>
+    <tr><td class="fr">Bâton</td><td class="en">Stick</td><td class="fr">Debout en patins, il arrive entre le menton et le nez.</td><td class="en">Standing in skates, it reaches between chin and nose.</td></tr>
+  </table></div>
+  <p class="fr"><b>Truc de papa :</b> sors l’équipement du sac dès l’arrivée à la maison pour qu’il sèche. Ton auto te remerciera.</p>
+  <p class="en"><b>Hockey dad tip:</b> take the gear out of the bag as soon as you get home so it dries. Your car will thank you.</p>
+
+  <h3 class="fr">Le sac de tournoi</h3><h3 class="en">The tournament bag</h3>
+  <p class="fr">Ruban (bâton et jambières), lacets de rechange, deuxième bâton, gourde, collations, serviette, chandail de l’équipe, petite trousse de premiers soins, et un tournevis pour le casque.</p>
+  <p class="en">Tape (stick and shin pads), spare laces, a second stick, water bottle, snacks, towel, team jersey, small first-aid kit, and a screwdriver for the helmet.</p>
+</section>
+
+<!-- ================= COACHS ================= -->
+<section class="view" id="v-coachs">
+  <h2 class="fr">Coin des coachs</h2><h2 class="en">Coaches’ corner</h2>
+  <p class="lead fr">Principe clé : <b>maximiser les touches de rondelle</b>. Moins de file d’attente, plus de petits jeux, plus de décisions.</p>
+  <p class="lead en">Key principle: <b>maximise puck touches</b>. Less standing in line, more small-area games, more decisions.</p>
+
+  <h3 class="fr">Modèle de pratique — 60 minutes</h3><h3 class="en">Practice template — 60 minutes</h3>
+  <div class="box plan">
+    <b>0–8</b><span class="fr">Échauffement en mouvement avec rondelle.</span><span class="en">Moving warm-up with pucks.</span>
+    <b>8–20</b><span class="fr">Patin : virages serrés, croisés, arrêts-départs.</span><span class="en">Skating: tight turns, crossovers, stops and starts.</span>
+    <b>20–35</b><span class="fr">Habileté du jour (passes, tirs ou maniement).</span><span class="en">Skill of the day (passing, shooting or handling).</span>
+    <b>35–45</b><span class="fr">Concept d’équipe (sortie de zone, échec avant…).</span><span class="en">Team concept (breakout, forecheck…).</span>
+    <b>45–57</b><span class="fr">Petits jeux en zone (3c3, 2c2) — compétition et plaisir.</span><span class="en">Small-area games (3v3, 2v2) — competition and fun.</span>
+    <b>57–60</b><span class="fr">Rassemblement : un message, une félicitation.</span><span class="en">Huddle: one message, one shout-out.</span>
+  </div>
+
+  <h3 class="fr">Exercices prêts à utiliser</h3><h3 class="en">Ready-to-run drills</h3>
+  <details><summary><span class="fr">Huit autour des cercles</span><span class="en">Figure 8 around circles</span></summary><div class="in">
+    <div class="meta"><span class="fr">Patin</span><span class="en">Skating</span><span>8′</span></div>
+    <p class="fr">En file, les joueuses font un 8 autour des deux cercles d’un bout, en croisés, avec puis sans rondelle. Insister sur l’épaule intérieure basse et la tête haute.</p>
+    <p class="en">In a line, players skate a figure 8 around the two end circles, using crossovers, first without then with a puck. Stress inside shoulder low and head up.</p></div></details>
+  <details><summary><span class="fr">Arrêts-départs ligne à ligne</span><span class="en">Line-to-line stops and starts</span></summary><div class="in">
+    <div class="meta"><span class="fr">Patin</span><span class="en">Skating</span><span>5′</span></div>
+    <p class="fr">Ligne des buts → ligne bleue → retour → ligne rouge → retour… Toujours faire face au même côté de la bande pour pratiquer les arrêts des deux côtés.</p>
+    <p class="en">Goal line → blue line → back → red line → back… Always face the same side boards so both stopping sides get worked.</p></div></details>
+  <details><summary><span class="fr">Donne-et-va</span><span class="en">Give-and-go</span></summary><div class="in">
+    <div class="meta"><span class="fr">Passes</span><span class="en">Passing</span><span>10′</span></div>
+    <p class="fr">La joueuse passe à une coach ou coéquipière sur la bande, file vers l’espace libre, reçoit le retour et lance. Enseigne « passer et bouger ».</p>
+    <p class="en">Player passes to a coach or teammate on the boards, jumps into open ice, gets the return pass and shoots. Teaches “pass and move”.</p></div></details>
+  <details><summary><span class="fr">Sortie de zone à 3</span><span class="en">3-player breakout</span></summary><div class="in">
+    <div class="meta"><span class="fr">Concept</span><span class="en">Concept</span><span>10′</span></div>
+    <p class="fr">Le coach lance la rondelle dans le coin. La défenseure récupère, passe à l’ailière sur la bande, l’ailière remet à la centre en soutien, puis attaque à 3 contre la gardienne.</p>
+    <p class="en">Coach dumps the puck in the corner. Defender retrieves, passes to the winger on the boards, winger moves it to the supporting centre, then a 3-on-0 rush to the goalie.</p></div></details>
+  <details><summary><span class="fr">2 contre 1</span><span class="en">2-on-1</span></summary><div class="in">
+    <div class="meta"><span class="fr">Décisions</span><span class="en">Decisions</span><span>10′</span></div>
+    <p class="fr">Deux attaquantes contre une défenseure. Attaquante : lancer ou passer selon la défenseure. Défenseure : rester au centre, couper la passe, laisser le tir à la gardienne.</p>
+    <p class="en">Two forwards against one defender. Forward: shoot or pass based on the defender. Defender: stay in the middle, take away the pass, leave the shot to the goalie.</p></div></details>
+  <details><summary><span class="fr">3c3 dans un coin</span><span class="en">3v3 in a corner</span></summary><div class="in">
+    <div class="meta"><span class="fr">Petit jeu</span><span class="en">Small-area</span><span>12′</span></div>
+    <p class="fr">Dans le tiers de patinoire, présences de 30–40 secondes. Règle bonus : la rondelle doit toucher la ligne bleue avant de lancer après un revirement. Développe batailles, soutien et sens du jeu.</p>
+    <p class="en">In one zone, 30–40 second shifts. Bonus rule: after a turnover the puck must touch the blue line before shooting. Builds battles, support and hockey sense.</p></div></details>
+  <details><summary><span class="fr">Retours devant le filet</span><span class="en">Net-front rebounds</span></summary><div class="in">
+    <div class="meta"><span class="fr">Tirs</span><span class="en">Shooting</span><span>8′</span></div>
+    <p class="fr">Une joueuse tire de la pointe, une autre devant le filet fait écran et frappe le retour. Changer les rôles. La gardienne travaille le contrôle des retours.</p>
+    <p class="en">One player shoots from the point, another screens in front and whacks the rebound. Rotate roles. Goalie works on rebound control.</p></div></details>
+
+  <h3 class="fr">Bonnes pratiques</h3><h3 class="en">Good habits</h3>
+  <ul class="clean fr">
+    <li>Explique en moins de 30 secondes, avec un tableau; démontre, puis go.</li>
+    <li>Félicite l’effort précis (« super épaule-check! ») plus que le résultat.</li>
+    <li>Fais rouler les positions de temps en temps : une défenseure qui a joué avant comprend mieux le jeu.</li>
+    <li>Une habileté à la maison par semaine, envoyée aux parents.</li>
+  </ul>
+  <ul class="clean en">
+    <li>Explain in under 30 seconds with a whiteboard; demo, then go.</li>
+    <li>Praise specific effort (“great shoulder check!”) more than results.</li>
+    <li>Rotate positions now and then: a defender who has played forward reads the game better.</li>
+    <li>One at-home skill per week, sent to parents.</li>
+  </ul>
+</section>
+
+<!-- ================= PATINS ================= -->
+<section class="view" id="v-patins">
+  <h2 class="fr">Patins, aiguisage et techniques</h2><h2 class="en">Skates, sharpening and technique</h2>
+  <p class="lead fr">Le patin est la pièce d’équipement la plus importante. Un patin mal ajusté ou mal aiguisé peut freiner une joueuse plus que n’importe quel manque de talent.</p>
+  <p class="lead en">Skates are the most important piece of gear. A badly fitted or badly sharpened skate can hold a player back more than any lack of talent.</p>
+
+  <h3 class="fr">1. L’ajustement</h3><h3 class="en">1. Fit</h3>
+  <ul class="clean fr">
+    <li><b>Pointure :</b> souvent 1 à 1,5 pointure plus petite que le soulier, mais ça varie selon la marque. Toujours essayer en boutique.</li>
+    <li><b>Test :</b> debout, les orteils effleurent le bout. Genoux pliés en position de hockey, ils reculent légèrement.</li>
+    <li><b>Talon bloqué :</b> le talon ne doit pas lever dans la botte. Sinon : ampoules et perte de puissance.</li>
+    <li><b>Largeur :</b> le pied ne doit pas être écrasé sur les côtés ni flotter.</li>
+    <li><b>Thermoformage :</b> la plupart des boutiques peuvent « cuire » les patins neufs pour les mouler au pied.</li>
+    <li>Chaussettes minces. Les grosses chaussettes réduisent la sensation de la glace.</li>
+    <li><b>Ne pas acheter « pour grandir dedans » :</b> trop grand = cheville instable. Le marché usagé est excellent pour les pieds qui grandissent.</li>
+  </ul>
+  <ul class="clean en">
+    <li><b>Size:</b> often 1 to 1.5 sizes smaller than street shoes, but it varies by brand. Always try on in a store.</li>
+    <li><b>Test:</b> standing, toes lightly touch the end. Knees bent in hockey stance, they pull back slightly.</li>
+    <li><b>Heel lock:</b> the heel must not lift inside the boot. Otherwise: blisters and lost power.</li>
+    <li><b>Width:</b> the foot shouldn’t be squeezed at the sides or float around.</li>
+    <li><b>Heat molding:</b> most shops can “bake” new skates to mould them to the foot.</li>
+    <li>Thin socks. Thick socks dull the feel of the ice.</li>
+    <li><b>Don’t buy “to grow into”:</b> too big = wobbly ankle. Used skates are great for growing feet.</li>
+  </ul>
+
+  <h3 class="fr">2. Le laçage</h3><h3 class="en">2. Lacing</h3>
+  <p class="fr">Modéré sur les orteils, bien serré aux œillets du milieu (là où la cheville plie), et le haut selon le confort. Plusieurs joueuses laissent le dernier œillet libre pour plier davantage les genoux. Ne jamais enrouler les lacets autour de la cheville. Douleur sur le dessus du pied? On desserre cette zone ou on ajoute un coussinet.</p>
+  <p class="en">Moderate over the toes, snug at the middle eyelets (where the ankle bends), top to comfort. Many players skip the last eyelet for more knee bend. Never wrap laces around the ankle. Pain on top of the foot (“lace bite”)? Loosen that area or add a pad.</p>
+
+  <h3 class="fr">3. L’aiguisage — le creux (ROH)</h3><h3 class="en">3. Sharpening — the hollow (ROH)</h3>
+  <p class="fr">L’aiguiseuse creuse une petite courbe sous la lame, ce qui crée deux carres (intérieure et extérieure). Plus le chiffre est petit, plus le creux est profond.</p>
+  <p class="en">The sharpener grinds a small curve under the blade, creating two edges (inside and outside). The smaller the number, the deeper the hollow.</p>
+  <div class="tblwrap"><table>
+    <tr><th><span class="fr">Creux</span><span class="en">Hollow</span></th><th><span class="fr">Sensation</span><span class="en">Feel</span></th><th><span class="fr">Pour qui</span><span class="en">Who for</span></th></tr>
+    <tr><td>3/8 po</td><td><span class="fr">Beaucoup de mordant, moins de glisse</span><span class="en">Lots of bite, less glide</span></td><td><span class="fr">Joueuses légères, virages serrés</span><span class="en">Lighter players, tight turns</span></td></tr>
+    <tr><td>1/2 po</td><td><span class="fr">L’équilibre standard</span><span class="en">The standard balance</span></td><td><span class="fr">Le point de départ pour presque toutes</span><span class="en">The starting point for almost everyone</span></td></tr>
+    <tr><td>5/8 po</td><td><span class="fr">Plus de glisse, moins de mordant</span><span class="en">More glide, less bite</span></td><td><span class="fr">Joueuses plus lourdes ou patineuses puissantes</span><span class="en">Heavier or very powerful skaters</span></td></tr>
+    <tr><td>3/4 po +</td><td><span class="fr">Glisse maximale</span><span class="en">Maximum glide</span></td><td><span class="fr">Souvent les gardiennes</span><span class="en">Often goalies</span></td></tr>
+  </table></div>
+  <div class="box">
+    <p class="fr"><b>Trop creux?</b> Elle « colle » à la glace, s’arrête brusquement, se fatigue vite. <b>Pas assez?</b> Elle glisse dans les virages et les arrêts. <b>Égalité des carres :</b> demandez à l’aiguiseur de vérifier que les deux carres sont à la même hauteur — une carre plus haute fait « tirer » d’un côté.</p>
+    <p class="en"><b>Too deep?</b> She “sticks” to the ice, stops abruptly, tires quickly. <b>Too shallow?</b> She slides out in turns and stops. <b>Even edges:</b> ask the sharpener to check both edges are level — an uneven edge pulls to one side.</p>
+  </div>
+  <ul class="clean fr">
+    <li><b>Fréquence :</b> environ aux 8–10 heures de glace, ou dès qu’elle sent que ça glisse dans les virages. Toujours après avoir marché sur du béton ou frappé du métal.</li>
+    <li><b>Test maison :</b> glisse doucement l’ongle sur la carre en travers. Si ça accroche des deux côtés, c’est coupant. Ne glisse jamais le doigt le long de la lame.</li>
+    <li><b>Constance :</b> même boutique, même creux, noté quelque part. Ne jamais essayer un nouveau creux juste avant un tournoi — l’essayer à une pratique d’abord.</li>
+  </ul>
+  <ul class="clean en">
+    <li><b>How often:</b> roughly every 8–10 hours of ice, or as soon as she feels she’s sliding in turns. Always after walking on concrete or hitting metal.</li>
+    <li><b>Home test:</b> gently drag a fingernail across the edge. If it catches on both sides, it’s sharp. Never run a finger along the blade.</li>
+    <li><b>Consistency:</b> same shop, same hollow, written down somewhere. Never try a new hollow right before a tournament — test it at a practice first.</li>
+  </ul>
+
+  <h3 class="fr">4. Le profilage (niveau avancé)</h3><h3 class="en">4. Profiling (advanced)</h3>
+  <p class="fr">Le profil, c’est la courbe de la lame d’avant en arrière. Une courbe plus prononcée rend plus agile; plus plate, plus stable et rapide en ligne droite. On peut aussi déplacer le point d’équilibre. Pas essentiel au M15B, mais utile si la lame a été mal aiguisée au fil du temps (pointe ou talon usés). À discuter avec un professionnel en aiguisage.</p>
+  <p class="en">The profile is the blade’s curve from toe to heel. More curve = more agile; flatter = more stable and fast in a straight line. The balance point can also be moved. Not essential at M15B, but useful if the blade has been badly sharpened over time (worn toe or heel). Discuss with a sharpening pro.</p>
+
+  <h3 class="fr">5. L’entretien</h3><h3 class="en">5. Care</h3>
+  <p class="fr">Protège-lames pour marcher hors de la glace. Essuyer les lames dès la sortie. Pour le transport et l’entreposage, des couvre-lames en tissu (les protège-lames rigides gardent l’humidité = rouille). Sortir les semelles pour sécher. Vérifier les rivets et le support de lame.</p>
+  <p class="en">Hard guards for walking off the ice. Wipe blades dry right after. For travel and storage, use cloth soakers (hard guards trap moisture = rust). Pull insoles out to dry. Check rivets and the blade holder.</p>
+
+  <h3 class="fr">6. Le bâton, l’autre pièce clé</h3><h3 class="en">6. The stick, the other key piece</h3>
+  <ul class="clean fr">
+    <li><b>Longueur :</b> en patins, entre le menton et le nez. Plus court = maniement facile; plus long = portée.</li>
+    <li><b>Rigidité (flex) :</b> trop rigide, elle ne pourra pas plier le bâton pour tirer. Pour une jeune joueuse, un flex bas (junior/intermédiaire) est souvent meilleur.</li>
+    <li><b>Courbe :</b> commencer avec une courbe modérée, plus facile pour le revers et les passes.</li>
+    <li><b>Gauchère ou droitière :</b> ça ne dépend pas de la main d’écriture. Essayer les deux et garder le côté naturel.</li>
+  </ul>
+  <ul class="clean en">
+    <li><b>Length:</b> in skates, between chin and nose. Shorter = easier handling; longer = reach.</li>
+    <li><b>Flex:</b> too stiff and she can’t bend the stick to shoot. For young players, a low flex (junior/intermediate) is often better.</li>
+    <li><b>Curve:</b> start with a moderate curve, easier for backhands and passes.</li>
+    <li><b>Left or right shot:</b> it doesn’t depend on writing hand. Try both and keep what feels natural.</li>
+  </ul>
+
+  <h3 class="fr">7. Techniques de patinage spéciales</h3><h3 class="en">7. Special skating techniques</h3>
+  <details><summary><span class="fr">Travail de carres</span><span class="en">Edge work</span></summary><div class="in">
+    <p class="fr"><b>Quoi :</b> contrôler carre intérieure et extérieure, sur un pied. <b>Pourquoi :</b> c’est la base de tous les virages et feintes. <b>Exercice :</b> slalom sur un pied le long de la ligne bleue, carre intérieure, puis extérieure, chaque pied.</p>
+    <p class="en"><b>What:</b> control the inside and outside edge, on one foot. <b>Why:</b> it’s the base of every turn and deke. <b>Drill:</b> one-foot slalom along the blue line, inside edge, then outside, each foot.</p></div></details>
+  <details><summary><span class="fr">Départ explosif</span><span class="en">Explosive start</span></summary><div class="in">
+    <p class="fr">Les 3–4 premières poussées sont courtes et rapides, pieds en « V », sur les carres intérieures, corps penché vers l’avant comme une course. Puis on allonge la poussée. <b>Départ croisé :</b> pour partir de côté, le premier pas croise devant. <b>Exercice :</b> départ au sifflet sur 5 mètres, dans les 4 directions.</p>
+    <p class="en">The first 3–4 pushes are short and quick, feet in a “V”, on inside edges, body leaning forward like a sprint. Then lengthen the stride. <b>Crossover start:</b> to go sideways, the first step crosses over. <b>Drill:</b> 5-metre starts on the whistle, in all 4 directions.</p></div></details>
+  <details><summary><span class="fr">Croisés et « crossunders »</span><span class="en">Crossovers and crossunders</span></summary><div class="in">
+    <p class="fr">Le secret n’est pas le pied qui croise par-dessus, mais la poussée du pied <b>en dessous</b> (carre extérieure) qui pousse sous le corps. Épaules à niveau, bâton à l’intérieur du virage.</p>
+    <p class="en">The secret isn’t the foot crossing over, it’s the push of the foot <b>underneath</b> (outside edge) driving under the body. Shoulders level, stick inside the turn.</p></div></details>
+  <details><summary><span class="fr">Virage serré</span><span class="en">Tight turn</span></summary><div class="in">
+    <p class="fr">Genoux très pliés, patins rapprochés, poids sur la carre extérieure du patin intérieur et la carre intérieure du patin extérieur. La tête et l’épaule intérieure guident le virage. Bâton (et rondelle) à l’intérieur.</p>
+    <p class="en">Knees deeply bent, skates close, weight on the outside edge of the inside skate and inside edge of the outside skate. Head and inside shoulder lead the turn. Stick (and puck) inside.</p></div></details>
+  <details><summary><span class="fr">Arrêts sur un pied</span><span class="en">One-foot stops</span></summary><div class="in">
+    <p class="fr">Une fois l’arrêt à deux pieds maîtrisé : arrêt sur le pied avant (carre extérieure) et sur le pied arrière (carre intérieure). Puis l’objectif réel : <b>arrêter et repartir dans l’autre sens</b> sans perdre une seconde.</p>
+    <p class="en">Once the two-foot stop is solid: stop on the front foot (outside edge) and on the back foot (inside edge). Then the real goal: <b>stop and go the other way</b> without losing a second.</p></div></details>
+  <details><summary><span class="fr">Pivots et transitions</span><span class="en">Pivots and transitions</span></summary><div class="in">
+    <p class="fr">Passer de l’avant à l’arrière (et l’inverse) en ouvrant les hanches, sans perdre de vitesse. Indispensable pour les défenseures. <b>Exercice :</b> patiner vers l’avant, au sifflet pivoter vers l’arrière, au deuxième sifflet revenir à l’avant — toujours du même côté du corps, puis de l’autre.</p>
+    <p class="en">Go from forward to backward (and back) by opening the hips, without losing speed. Essential for defence. <b>Drill:</b> skate forward, pivot backward on the whistle, forward again on the second whistle — one side, then the other.</p></div></details>
+  <details><summary><span class="fr">Mohawk (talon à talon)</span><span class="en">Mohawk (heel to heel)</span></summary><div class="in">
+    <p class="fr">Hanches grandes ouvertes, talons qui se font face : la joueuse patine « de côté » tout en regardant le jeu. Les défenseures l’utilisent pour suivre une attaquante le long de la bande. Les anciennes patineuses artistiques ont souvent déjà ce mouvement!</p>
+    <p class="en">Hips wide open, heels facing each other: the player glides “sideways” while watching the play. Defenders use it to follow a forward along the boards. Former figure skaters often already have it!</p></div></details>
+  <details><summary><span class="fr">Changement de rythme</span><span class="en">Change of pace</span></summary><div class="in">
+    <p class="fr">Ralentir légèrement, puis exploser. La défenseure ajuste sa vitesse à la tienne; quand tu changes de rythme, elle est déjà en retard. Arme numéro un pour battre une adversaire 1 contre 1.</p>
+    <p class="en">Slow down slightly, then explode. The defender matches your speed; when you change pace, she’s already late. The number one weapon for beating someone 1-on-1.</p></div></details>
+  <details><summary><span class="fr">Patin latéral (« shuffle »)</span><span class="en">Lateral shuffle</span></summary><div class="in">
+    <p class="fr">Petits pas de côté sans croiser, position basse, regard devant. Pour les gardiennes, et pour les défenseures qui ferment une ligne de tir à la pointe.</p>
+    <p class="en">Small side steps without crossing, low stance, eyes forward. For goalies, and for defenders closing a shooting lane at the point.</p></div></details>
+</section>
+
+<!-- ================= ARTISTIQUE ================= -->
+<section class="view" id="v-artistique">
+  <h2 class="fr">Du patinage artistique au hockey</h2><h2 class="en">From figure skating to hockey</h2>
+  <p class="lead fr">Bonne nouvelle : une patineuse artistique arrive au hockey avec une longueur d’avance. L’équilibre, les carres, le patin arrière et les croisés sont souvent déjà là. Il reste à changer quelques habitudes.</p>
+  <p class="lead en">Good news: a figure skater comes to hockey with a head start. Balance, edges, backward skating and crossovers are often already there. A few habits just need to change.</p>
+
+  <h3 class="fr">Les forces à garder</h3><h3 class="en">Strengths to keep</h3>
+  <ul class="clean fr">
+    <li>Équilibre sur un pied et contrôle des carres.</li>
+    <li>Patin arrière et croisés arrière — de l’or pour une défenseure.</li>
+    <li>Mohawks et ouvertures de hanches.</li>
+    <li>Souplesse, discipline à l’entraînement, habitude de répéter un mouvement jusqu’à ce qu’il soit parfait.</li>
+  </ul>
+  <ul class="clean en">
+    <li>One-foot balance and edge control.</li>
+    <li>Backward skating and backward crossovers — gold for a defender.</li>
+    <li>Mohawks and open hips.</li>
+    <li>Flexibility, training discipline, the habit of repeating a move until it’s perfect.</li>
+  </ul>
+
+  <h3 class="fr">Ce qui change</h3><h3 class="en">What changes</h3>
+  <div class="tblwrap"><table>
+    <tr><th></th><th><span class="fr">Artistique</span><span class="en">Figure</span></th><th>Hockey</th></tr>
+    <tr><td><b><span class="fr">Lame</span><span class="en">Blade</span></b></td><td><span class="fr">Pic à l’avant, plus longue</span><span class="en">Toe pick, longer</span></td><td><span class="fr">Pas de pic, plus courte et courbée</span><span class="en">No pick, shorter and rockered</span></td></tr>
+    <tr><td><b><span class="fr">Posture</span><span class="en">Stance</span></b></td><td><span class="fr">Droite, élégante</span><span class="en">Upright, elegant</span></td><td><span class="fr">Basse, genoux pliés, penchée vers l’avant</span><span class="en">Low, knees bent, leaning forward</span></td></tr>
+    <tr><td><b><span class="fr">Poussée</span><span class="en">Push</span></b></td><td><span class="fr">Souvent vers la pointe</span><span class="en">Often toward the toe</span></td><td><span class="fr">Toute la lame, vers le côté</span><span class="en">Whole blade, out to the side</span></td></tr>
+    <tr><td><b><span class="fr">Rythme</span><span class="en">Rhythm</span></b></td><td><span class="fr">Longues glisses fluides</span><span class="en">Long flowing glides</span></td><td><span class="fr">Explosif, arrêts-départs courts</span><span class="en">Explosive, short stops and starts</span></td></tr>
+    <tr><td><b><span class="fr">Arrêts</span><span class="en">Stops</span></b></td><td><span class="fr">Arrêt en T, chasse-neige</span><span class="en">T-stop, snowplow</span></td><td><span class="fr">Arrêt parallèle des 2 côtés</span><span class="en">Parallel hockey stop both sides</span></td></tr>
+    <tr><td><b><span class="fr">Bras et regard</span><span class="en">Arms and eyes</span></b></td><td><span class="fr">Bras libres, regard chorégraphié</span><span class="en">Free arms, choreographed gaze</span></td><td><span class="fr">Mains sur le bâton, tête haute sur le jeu</span><span class="en">Hands on the stick, head up on the play</span></td></tr>
+    <tr><td><b>Contact</b></td><td><span class="fr">Aucun</span><span class="en">None</span></td><td><span class="fr">Batailles pour la rondelle</span><span class="en">Battles for the puck</span></td></tr>
+  </table></div>
+
+  <h3 class="fr">Les pièges classiques</h3><h3 class="en">Classic pitfalls</h3>
+  <ul class="clean fr">
+    <li><b>Chercher le pic :</b> au début, elle bascule vers l’avant en cherchant un appui qui n’existe plus. Solution : poids au milieu de la lame, vers le talon.</li>
+    <li><b>Patiner trop droite :</b> belle à voir, mais lente à réagir. Rappel : « assise sur une chaise ».</li>
+    <li><b>Arrêt en T :</b> trop lent au hockey. Pratiquer l’arrêt parallèle jusqu’à ce qu’il soit automatique des deux côtés.</li>
+    <li><b>Oublier le bâton :</b> il doit devenir une partie du corps. Bâton en main à chaque séance, même en patin libre.</li>
+  </ul>
+  <ul class="clean en">
+    <li><b>Looking for the pick:</b> at first she tips forward reaching for a support that’s gone. Fix: weight on the middle of the blade, toward the heel.</li>
+    <li><b>Skating too upright:</b> pretty, but slow to react. Cue: “sit on a chair”.</li>
+    <li><b>T-stop:</b> too slow for hockey. Practise the parallel stop until it’s automatic on both sides.</li>
+    <li><b>Forgetting the stick:</b> it must become part of the body. Stick in hand every session, even public skating.</li>
+  </ul>
+
+  <h3 class="fr">Le plan de transition — 6 semaines</h3><h3 class="en">The transition plan — 6 weeks</h3>
+  <ol class="ladder">
+    <li><b class="fr">Semaines 1–2 : la nouvelle lame</b><b class="en">Weeks 1–2: the new blade</b><span class="fr">Trouver le point d’équilibre sans pic. Posture basse. Arrêt parallèle des deux côtés, 10 minutes chaque séance.</span><span class="en">Find the balance point without a pick. Low stance. Parallel stop both sides, 10 minutes every session.</span></li>
+    <li><b class="fr">Semaines 3–4 : l’explosivité</b><b class="en">Weeks 3–4: explosiveness</b><span class="fr">Départs, arrêts-départs, poussées courtes et rapides. Bâton en main en tout temps.</span><span class="en">Starts, stops-and-starts, short quick pushes. Stick in hand at all times.</span></li>
+    <li><b class="fr">Semaines 5–6 : avec la rondelle</b><b class="en">Weeks 5–6: with the puck</b><span class="fr">Tout refaire avec une rondelle, tête haute. Petits jeux 1c1 pour s’habituer aux batailles.</span><span class="en">Redo everything with a puck, head up. Small 1v1 games to get used to battles.</span></li>
+    <li><b class="fr">Ensuite : utiliser ses atouts</b><b class="en">Then: use her assets</b><span class="fr">Un excellent patin arrière fait souvent une très bonne défenseure. L’agilité sur les carres sert aussi une centre ou une ailière qui se faufile dans les petits espaces.</span><span class="en">Excellent backward skating often makes a very good defender. Edge agility also suits a centre or a winger who slips through tight spaces.</span></li>
+  </ol>
+  <div class="tip"><p class="fr"><b>Aiguisage :</b> commencer avec un creux standard (1/2 po) et ajuster selon ses sensations. La lame de hockey « mord » différemment, c’est normal de se sentir étrange les premières séances.</p><p class="en"><b>Sharpening:</b> start with a standard hollow (1/2") and adjust to feel. A hockey blade bites differently; feeling strange for the first few sessions is normal.</p></div>
+</section>
+
+<!-- ================= PARCOURS ================= -->
+<section class="view" id="v-parcours">
+  <h2 class="fr">Parcours de développement</h2><h2 class="en">Development pathway</h2>
+  <p class="lead fr">Chaque habileté se construit sur la précédente. On avance dans les 6 branches en parallèle, et on passe au niveau suivant quand le niveau actuel réussit environ 8 fois sur 10.</p>
+  <p class="lead en">Each skill builds on the one before. Progress through all 6 branches in parallel, and move up a level when the current one works about 8 times out of 10.</p>
+
+  <h3 class="fr">Comment une habileté devient une arme</h3><h3 class="en">How a skill becomes a weapon</h3>
+  <div class="box plan">
+    <b class="fr">Apprendre</b><b class="en">Learn</b><span class="fr">Lentement, sans pression, jusqu’à ce que le mouvement soit correct.</span><span class="en">Slowly, no pressure, until the movement is correct.</span>
+    <b class="fr">Maîtriser</b><b class="en">Master</b><span class="fr">À pleine vitesse, des deux côtés, sans y penser.</span><span class="en">At full speed, both sides, without thinking.</span>
+    <b class="fr">Appliquer</b><b class="en">Apply</b><span class="fr">Sous pression : petits jeux, adversaire, fatigue.</span><span class="en">Under pressure: small-area games, an opponent, fatigue.</span>
+    <b class="fr">Créer</b><b class="en">Create</b><span class="fr">En match, par instinct, en lisant le jeu.</span><span class="en">In games, by instinct, reading the play.</span>
+  </div>
+
+  <h3 class="fr">L’arbre des habiletés</h3><h3 class="en">The skill tree</h3>
+  <div id="tree"></div>
+
+  <h3 class="fr">Les 8 étapes pour réussir</h3><h3 class="en">The 8 steps to succeed</h3>
+  <ol class="ladder">
+    <li><b class="fr">Faire le point</b><b class="en">Take stock</b><span class="fr">Évaluer où elle en est avec l’outil « Évaluation ». Forces d’abord.</span><span class="en">Assess where she is with the “Assessment” tool. Strengths first.</span></li>
+    <li><b class="fr">Choisir 2 priorités, pas plus</b><b class="en">Pick 2 priorities, no more</b><span class="fr">Une force à pousser encore plus loin, une faiblesse à corriger.</span><span class="en">One strength to push further, one weakness to fix.</span></li>
+    <li><b class="fr">Un objectif précis</b><b class="en">A precise goal</b><span class="fr">Pas « mieux patiner », mais « arrêt complet du côté gauche, 8 sur 10, dans 4 semaines ».</span><span class="en">Not “skate better” but “full stop on the left side, 8 out of 10, in 4 weeks”.</span></li>
+    <li><b class="fr">Un plan de semaine</b><b class="en">A weekly plan</b><span class="fr">Les pratiques d’équipe + 2 à 3 fois 15 minutes à la maison + 1 séance hors glace. Petit et régulier bat gros et rare.</span><span class="en">Team practices + 2–3 × 15 minutes at home + 1 off-ice session. Small and steady beats big and rare.</span></li>
+    <li><b class="fr">Pratique délibérée</b><b class="en">Deliberate practice</b><span class="fr">Lent et parfait d’abord, puis vite, puis sous pression. Pratiquer surtout le côté faible.</span><span class="en">Slow and perfect first, then fast, then under pressure. Practise the weak side most.</span></li>
+    <li><b class="fr">Mesurer</b><b class="en">Measure</b><span class="fr">Compter les réussites, chronométrer, filmer une courte vidéo et la regarder ensemble.</span><span class="en">Count successes, time it, film a short clip and watch it together.</span></li>
+    <li><b class="fr">Transférer en match</b><b class="en">Bring it to games</b><span class="fr">Un objectif d’effort par match lié à la priorité (« tenter mon départ explosif à chaque présence »).</span><span class="en">One effort goal per game linked to the priority (“use my explosive start every shift”).</span></li>
+    <li><b class="fr">Réévaluer et célébrer</b><b class="en">Reassess and celebrate</b><span class="fr">Aux 6 semaines : on note les progrès, on célèbre, on choisit les prochaines priorités.</span><span class="en">Every 6 weeks: note progress, celebrate, choose the next priorities.</span></li>
+  </ol>
+</section>
+
+<!-- ================= ÉVALUATION ================= -->
+<section class="view" id="v-evaluation">
+  <h2 class="fr">Forces et faiblesses de chaque joueuse</h2><h2 class="en">Each player’s strengths and weaknesses</h2>
+  <p class="lead fr">Observer, c’est le premier outil d’un coach. Le but n’est pas de juger, mais de savoir quoi travailler et où chaque joueuse aide le plus l’équipe.</p>
+  <p class="lead en">Observation is a coach’s first tool. The goal isn’t to judge, but to know what to work on and where each player helps the team most.</p>
+
+  <h3 class="fr">Comment observer</h3><h3 class="en">How to observe</h3>
+  <ul class="clean fr">
+    <li>Suivre <b>une seule joueuse</b> pendant 3 présences complètes. Regarder surtout ce qu’elle fait <b>sans</b> la rondelle.</li>
+    <li>Noter des faits (« a perdu la rondelle 2 fois en zone neutre ») plutôt que des impressions.</li>
+    <li>Une courte vidéo aide beaucoup — à partager seulement avec la joueuse et sa famille.</li>
+    <li><b>Règle 2 pour 1 :</b> nommer deux forces pour chaque point à améliorer.</li>
+    <li>Les faiblesses changent vite à cet âge. Réévaluer aux 6 semaines.</li>
+  </ul>
+  <ul class="clean en">
+    <li>Follow <b>one player</b> for 3 full shifts. Watch mostly what she does <b>without</b> the puck.</li>
+    <li>Write down facts (“lost the puck twice in the neutral zone”) rather than impressions.</li>
+    <li>A short video helps a lot — share it only with the player and her family.</li>
+    <li><b>2-for-1 rule:</b> name two strengths for every point to improve.</li>
+    <li>Weaknesses change fast at this age. Reassess every 6 weeks.</li>
+  </ul>
+
+  <h3 class="fr">Utiliser les forces dans l’équipe</h3><h3 class="en">Using strengths in the team</h3>
+  <div class="tblwrap"><table>
+    <tr><th><span class="fr">Si elle est…</span><span class="en">If she’s…</span></th><th><span class="fr">On l’utilise…</span><span class="en">Use her…</span></th></tr>
+    <tr><td><span class="fr">Rapide</span><span class="en">Fast</span></td><td><span class="fr">Première à l’échec avant, échappées, repli défensif</span><span class="en">First forechecker, breakaways, backchecking</span></td></tr>
+    <tr><td><span class="fr">Bonne passeuse</span><span class="en">A good passer</span></td><td><span class="fr">Centre, sortie de zone, avantage numérique</span><span class="en">Centre, breakouts, power play</span></td></tr>
+    <tr><td><span class="fr">Bonne tireuse</span><span class="en">A good shooter</span></td><td><span class="fr">Enclave ou pointe en avantage numérique</span><span class="en">Slot or point on the power play</span></td></tr>
+    <tr><td><span class="fr">Intelligente en défense</span><span class="en">Smart defensively</span></td><td><span class="fr">Désavantage numérique, fins de match serrés</span><span class="en">Penalty kill, close late-game shifts</span></td></tr>
+    <tr><td><span class="fr">Forte dans les batailles</span><span class="en">Strong in battles</span></td><td><span class="fr">Devant le filet, dans les coins</span><span class="en">Net front, corners</span></td></tr>
+    <tr><td><span class="fr">Une leader qui parle</span><span class="en">A vocal leader</span></td><td><span class="fr">Défense, rôle de leader au banc</span><span class="en">Defence, bench leadership role</span></td></tr>
+  </table></div>
+
+  <h3 class="fr">L’outil de profil</h3><h3 class="en">The profile tool</h3>
+  <p class="fr">Note chaque habileté de 1 (débute) à 5 (une force de l’équipe). L’outil fait ressortir les forces à utiliser et les 2 priorités à travailler, avec un exercice pour chacune. Les données restent sur cet appareil seulement.</p>
+  <p class="en">Rate each skill from 1 (beginning) to 5 (a team strength). The tool highlights strengths to use and the 2 priorities to work on, with a drill for each. Data stays on this device only.</p>
+  <div id="evalApp"></div>
+</section>
+
+<!-- ================= VESTIAIRE ================= -->
+<section class="view" id="v-vestiaire">
+  <div class="board">
+    <div class="kw" id="lkWord"></div>
+    <p class="msg" id="lkMsg"></p>
+    <p class="sig"><span class="fr">— Le coach</span><span class="en">— Coach</span></p>
+  </div>
+
+  <h3 class="fr">Les 3 clés du match</h3><h3 class="en">3 keys to the game</h3>
+  <div class="keys" id="lkKeys"></div>
+
+  <h3 class="fr">Le jeu de la semaine</h3><h3 class="en">Play of the week</h3>
+  <div class="playtabs" id="lkTabs"></div>
+  <div class="playbox" id="lkPlay"></div>
+
+  <h3 class="fr">Rituel du jour de match</h3><h3 class="en">Game-day ritual</h3>
+  <ul class="ritual">
+    <li><span class="fr">⏰ Arriver 60 min avant</span><span class="en">⏰ Arrive 60 min early</span></li>
+    <li><span class="fr">🏃 Échauffement hors glace</span><span class="en">🏃 Off-ice warm-up</span></li>
+    <li><span class="fr">🎧 Ma routine</span><span class="en">🎧 My routine</span></li>
+    <li><span class="fr">🔑 Les 3 clés</span><span class="en">🔑 The 3 keys</span></li>
+    <li><span class="fr">🏒 Une présence à la fois</span><span class="en">🏒 One shift at a time</span></li>
+    <li><span class="fr">✋ Après : 1 chose réussie, 1 à améliorer</span><span class="en">✋ After: 1 thing done well, 1 to improve</span></li>
+  </ul>
+
+  <h3 class="fr">Besoin d’un coup de pouce?</h3><h3 class="en">Need a boost?</h3>
+  <div class="boost">
+    <p id="lkBoost"></p>
+    <button class="btn" id="lkBoostBtn"><span class="fr">Encore une!</span><span class="en">Another one!</span></button>
+  </div>
+  <p class="fr" style="color:var(--muted);font-size:.95rem;margin-top:1rem">Le mot, les clés et le jeu changent automatiquement chaque semaine.</p>
+  <p class="en" style="color:var(--muted);font-size:.95rem;margin-top:1rem">The word, keys and play change automatically every week.</p>
+</section>
+
+<!-- ================= GARDIENNES ================= -->
+<section class="view" id="v-gardiennes">
+  <h2 class="fr">Gardiennes</h2><h2 class="en">Goalies</h2>
+  <p class="lead fr">Elle voit tout le jeu devant elle. La dernière ligne de défense… et la première leader.</p>
+  <p class="lead en">She sees the whole game in front of her. The last line of defence… and the first leader.</p>
+
+  <h3 class="fr">Secret n° 1 : l’angle</h3><h3 class="en">Secret #1: the angle</h3>
+  <div class="rinkwrap anglewrap">
+    <svg viewBox="0 0 300 205" role="img" aria-label="Angle">
+      <rect x="0" y="0" width="300" height="205" fill="#F7FBFF"/>
+      <path d="M118 180 A32 32 0 0 1 182 180 Z" fill="#BFE0F7" stroke="#C8323C" stroke-width="1.5"/>
+      <line x1="60" y1="40" x2="125" y2="180" stroke="#9AAAC4" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <line x1="60" y1="40" x2="175" y2="180" stroke="#9AAAC4" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <rect x="125" y="180" width="50" height="14" fill="none" stroke="#14234B" stroke-width="3"/>
+      <rect x="136" y="172" width="28" height="7" rx="3" fill="#C8D3E2"/>
+      <rect x="110" y="146" width="44" height="11" rx="5" fill="#F2A900" stroke="#14234B" stroke-width="1.5"/>
+      <circle cx="60" cy="40" r="10" fill="#C8323C"/><circle cx="70" cy="50" r="3.5" fill="#111"/>
+      <text x="80" y="30" font-size="11" font-family="sans-serif" fill="#14234B" class="fr">la tireuse</text>
+      <text x="80" y="30" font-size="11" font-family="sans-serif" fill="#14234B" class="en">the shooter</text>
+      <text x="160" y="150" font-size="11" font-family="sans-serif" fill="#14234B" font-weight="700" class="fr">bien placée</text>
+      <text x="160" y="150" font-size="11" font-family="sans-serif" fill="#14234B" font-weight="700" class="en">good spot</text>
+      <text x="190" y="178" font-size="11" font-family="sans-serif" fill="#6B7A96" class="fr">trop reculée</text>
+      <text x="190" y="178" font-size="11" font-family="sans-serif" fill="#6B7A96" class="en">too deep</text>
+    </svg>
+  </div>
+  <p class="fr">Place-toi sur la ligne entre la rondelle et le centre du filet, et avance un peu hors de ton demi-cercle. Plus tu avances, moins la tireuse voit de filet. Trop loin, une passe de côté te bat : on apprend le bon dosage.</p>
+  <p class="en">Line up between the puck and the centre of the net, and step a little out of your crease. The further out, the less net the shooter sees. Too far and a side pass beats you: learn the right balance.</p>
+
+  <h3 class="fr">Les 6 fondamentaux</h3><h3 class="en">The 6 fundamentals</h3>
+  <div class="grid">
+    <div class="gcard"><span class="ic">🧍</span><b class="fr">Position de base</b><b class="en">Ready stance</b><p class="fr">Pieds écartés, genoux pliés, mains devant, bâton à plat entre les jambières.</p><p class="en">Feet wide, knees bent, hands in front, stick flat between the pads.</p></div>
+    <div class="gcard"><span class="ic">↔️</span><b class="fr">Déplacements</b><b class="en">Movement</b><p class="fr">T-push pour traverser, petites glissades pour ajuster. Toujours face à la rondelle.</p><p class="en">T-push to cross, small shuffles to adjust. Always square to the puck.</p></div>
+    <div class="gcard"><span class="ic">🦋</span><b class="fr">Papillon</b><b class="en">Butterfly</b><p class="fr">Genoux au sol, jambières qui ferment le bas, mains hautes et devant. Se relever vite.</p><p class="en">Knees down, pads sealing the ice, hands high and forward. Get up fast.</p></div>
+    <div class="gcard"><span class="ic">👀</span><b class="fr">Suivre la rondelle</b><b class="en">Track the puck</b><p class="fr">La regarder jusqu’au bâton de la tireuse, puis jusque dans l’équipement. La tête suit, pas juste les yeux.</p><p class="en">Watch it onto the shooter’s stick, then all the way into the gear. The head follows, not just the eyes.</p></div>
+    <div class="gcard"><span class="ic">🎯</span><b class="fr">Contrôle des retours</b><b class="en">Rebound control</b><p class="fr">Absorber la rondelle, ou la diriger vers les coins. Jamais au centre.</p><p class="en">Absorb the puck, or steer it to the corners. Never into the middle.</p></div>
+    <div class="gcard"><span class="ic">🗣️</span><b class="fr">Parler</b><b class="en">Talk</b><p class="fr">« Seule! » « Derrière! » « Dégage! » Elle voit tout : sa voix guide la défense.</p><p class="en">“Open!” “Behind!” “Clear it!” She sees everything: her voice guides the defence.</p></div>
+  </div>
+
+  <h3 class="fr">Le reset après un but</h3><h3 class="en">The reset after a goal</h3>
+  <ol class="ladder">
+    <li><b class="fr">Sors du filet, prends une gorgée</b><b class="en">Step out, take a sip</b></li>
+    <li><b class="fr">Touche tes deux poteaux</b><b class="en">Touch both posts</b></li>
+    <li><b class="fr">Une respiration en boîte</b><b class="en">One box breath</b></li>
+    <li><b class="fr">Mot-clé : « Prochaine! »</b><b class="en">Cue word: “Next!”</b></li>
+  </ol>
+  <div class="tip"><p class="fr">Les meilleures gardiennes accordent des buts. Elles ne laissent simplement pas un but en devenir deux.</p><p class="en">The best goalies give up goals. They just don’t let one goal turn into two.</p></div>
+
+  <h3 class="fr">Équipement spécifique</h3><h3 class="en">Goalie gear</h3>
+  <div class="tblwrap"><table>
+    <tr><td><b class="fr">Masque</b><b class="en">Mask</b></td><td><span class="fr">Certifié, avec protège-gorge.</span><span class="en">Certified, with a throat protector.</span></td></tr>
+    <tr><td><b class="fr">Jambières</b><b class="en">Pads</b></td><td><span class="fr">Le genou bien centré sur le bloc du genou.</span><span class="en">Knee centred on the knee block.</span></td></tr>
+    <tr><td><b class="fr">Patins</b><b class="en">Skates</b></td><td><span class="fr">Patins de gardienne, creux souvent moins profond (3/4 po ou plus) pour mieux glisser.</span><span class="en">Goalie skates, often a shallower hollow (3/4" or more) for better glide.</span></td></tr>
+    <tr><td><b class="fr">Bâton</b><b class="en">Stick</b></td><td><span class="fr">En position, la palette doit être à plat sur la glace.</span><span class="en">In stance, the paddle should lie flat on the ice.</span></td></tr>
+  </table></div>
+
+  <h3 class="fr">À la maison — 10 minutes</h3><h3 class="en">At home — 10 minutes</h3>
+  <div class="grid">
+    <div class="gcard"><span class="ic">🎾</span><p class="fr">Lancer une balle de tennis contre un mur et l’attraper, une main puis l’autre.</p><p class="en">Throw a tennis ball at a wall and catch it, one hand then the other.</p></div>
+    <div class="gcard"><span class="ic">⚡</span><p class="fr">Un parent lance des balles au hasard : réagir le plus vite possible.</p><p class="en">A parent tosses balls at random: react as fast as possible.</p></div>
+    <div class="gcard"><span class="ic">🧘</span><p class="fr">Mobilité des hanches et des aines pour un papillon souple.</p><p class="en">Hip and groin mobility for a smooth butterfly.</p></div>
+  </div>
+
+  <div class="tip"><p class="fr"><b>Coachs :</b> à l’échauffement, des tirs contrôlés. Elle doit sentir la rondelle, pas se faire bombarder. Dans chaque exercice, un objectif pour elle aussi.</p><p class="en"><b>Coaches:</b> controlled shots in warm-up. She needs to feel the puck, not get bombarded. Every drill should have a goal for her too.</p></div>
+  <div class="tip"><p class="fr"><b>Parents :</b> c’est la position la plus exposée. Après un but, aucun soupir dans les estrades. Applaudissez ses arrêts, bruyamment.</p><p class="en"><b>Parents:</b> it’s the most exposed position. After a goal, no sighs in the stands. Cheer her saves, loudly.</p></div>
+</section>
+
+<!-- ================= LEXIQUE ================= -->
+<section class="view" id="v-lexique">
+  <h2 class="fr">Lexique FR ⇄ EN</h2><h2 class="en">Glossary EN ⇄ FR</h2>
+  <p class="lead fr">Le vocabulaire de l’aréna, dans les deux langues.</p>
+  <p class="lead en">Rink vocabulary, in both languages.</p>
+  <input id="lexFilter" type="search" placeholder="Chercher / Search…" aria-label="Chercher / Search">
+  <div class="tblwrap"><table id="lex"><thead><tr><th>Français</th><th>English</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<!-- ================= OBJECTIFS ================= -->
+<section class="view goals" id="v-objectifs">
+  <h2 class="fr">Mes objectifs</h2><h2 class="en">My goals</h2>
+  <p class="lead fr">Coche quand tu maîtrises une habileté. Tes coches restent sur cet appareil.</p>
+  <p class="lead en">Tick it when you’ve got a skill down. Your ticks stay on this device.</p>
+  <div class="meter"><i id="meterBar"></i></div>
+  <p id="meterTxt" style="color:var(--muted)"></p>
+  <div id="goalList"></div>
+  <button class="reset" id="resetGoals"><span class="fr">Tout décocher</span><span class="en">Untick all</span></button>
+</section>
+
+<!-- ================= À PROPOS ================= -->
+<section class="view" id="v-apropos">
+  <h2 class="fr">À propos</h2><h2 class="en">About</h2>
+
+  <h3 class="fr">Le projet</h3><h3 class="en">The project</h3>
+  <p class="fr">Les Félines M15B, c’est un site de soutien pour apprendre à gagner, sur la glace comme en dehors. On y trouve les bases du hockey, les habiletés, la stratégie, le corps, le mental, et des repères pour les joueuses, les parents et les coachs. Tout est gratuit, bilingue et pensé pour être simple.</p>
+  <p class="en">Les Félines M15B is a support site for learning to win, on the ice and off it. It covers hockey basics, skills, strategy, body, mind, and guidance for players, parents and coaches. Everything is free, bilingual and designed to be simple.</p>
+  <div class="tip"><p class="fr">Ce site est non officiel : les décisions et les systèmes de jeu appartiennent toujours aux coachs de l’équipe.</p><p class="en">This site is unofficial: decisions and game systems always belong to the team’s coaches.</p></div>
+
+  <h3 class="fr">Qui est derrière</h3><h3 class="en">Who’s behind it</h3>
+  <div class="box">
+    <p class="fr">Je m’appelle <b>Vladimir Casapciuc</b>. Je suis devenu « Hockey Dad » cette saison, sans rien connaître au hockey. J’ai voulu tout apprendre depuis la base, et je me suis dit que d’autres familles vivaient la même chose.</p>
+    <p class="fr">Ce site, c’est ce que j’aurais aimé avoir le premier jour à l’aréna. Il est fait pour toutes les joueuses de l’équipe, pas seulement pour ma fille.</p>
+    <p class="en">My name is <b>Vladimir Casapciuc</b>. I became a “Hockey Dad” this season without knowing anything about hockey. I wanted to learn it all from the ground up, and figured other families were going through the same thing.</p>
+    <p class="en" style="margin-bottom:0">This site is what I wish I’d had on my first day at the rink. It’s made for every player on the team, not just my daughter.</p>
+  </div>
+
+  <h3 class="fr">Une idée, une correction?</h3><h3 class="en">An idea or a correction?</h3>
+  <p class="fr">Parlez-moi-en à l’aréna. Le site grandit avec l’équipe. 🐾</p>
+  <p class="en">Talk to me at the rink. The site grows with the team. 🐾</p>
+</section>
+</main>
+<footer><span class="fr">Site de soutien non officiel, créé par un parent, Vladimir Casapciuc, pour Les Félines M15B. Règles officielles : Hockey Québec et votre coach.</span><span class="en">Unofficial support site, made by a parent, Vladimir Casapciuc, for Les Félines M15B. Official rules: Hockey Québec and your coach.</span></footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  function setLang(l){root.setAttribute('data-lang',l);root.lang=l;
+    document.getElementById('bFR').setAttribute('aria-pressed',l==='fr');
+    document.getElementById('bEN').setAttribute('aria-pressed',l==='en');
+    store('hfr-lang',l);renderGoals();renderTree();renderEval();renderLocker();}
+  document.getElementById('bFR').onclick=function(){setLang('fr')};
+  document.getElementById('bEN').onclick=function(){setLang('en')};
+
+  var views=['accueil','vestiaire','base','habiletes','patins','artistique','gardiennes','strategie','physique','mental','parents','coachs','parcours','evaluation','lexique','objectifs','apropos'];
+  function route(){var h=(location.hash||'').slice(1);if(views.indexOf(h)<0)h='accueil';
+    views.forEach(function(v){document.getElementById('v-'+v).classList.toggle('on',v===h)});
+    document.querySelectorAll('#tabs a').forEach(function(a){
+      if(a.getAttribute('href')==='#'+h){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'})}
+      else a.removeAttribute('aria-current')});
+    window.scrollTo(0,0);}
+  window.addEventListener('hashchange',route);
+
+  // Rink zones
+  document.querySelectorAll('#zoneBtns button').forEach(function(b){b.onclick=function(){
+    var z=b.dataset.z;
+    ['zA','zN','zO','zS'].forEach(function(id){document.getElementById(id).setAttribute('opacity',id===z?'0.28':'0')});
+    document.querySelectorAll('#zoneBtns button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    document.querySelectorAll('#zoneInfo [data-info]').forEach(function(d){d.hidden=d.dataset.info!==z});
+  }});
+
+  // Glossary
+  var lex=[["la rondelle","the puck"],["le bâton","the stick"],["la palette","the blade"],["les patins","skates"],["le filet / le but","the net / the goal"],["la gardienne de but","the goalie"],["la défenseure","the defender"],["l’avant","the forward"],["la centre","the centre"],["l’ailière","the winger"],["la mise au jeu","the faceoff"],["le hors-jeu","offside"],["le dégagement refusé","icing"],["l’avantage numérique","power play"],["le désavantage numérique","penalty kill"],["la punition","the penalty"],["le banc des pénalités","the penalty box"],["l’enclave","the slot"],["la bande","the boards"],["la ligne bleue","the blue line"],["la ligne rouge","the red line"],["la pointe","the point"],["le lancer du poignet","the wrist shot"],["le lancer frappé","the slapshot"],["le revers","the backhand"],["le retour","the rebound"],["l’échappée","the breakaway"],["la passe décisive","the assist"],["le tour du chapeau","hat trick"],["la sortie de zone","the breakout"],["l’échec avant","the forecheck"],["le repli défensif","the backcheck"],["la présence","the shift"],["le trio","the line"],["le changement à la volée","change on the fly"],["les croisés","crossovers"],["la mise en échec","body check"],["faire trébucher","tripping"],["accrocher","hooking"],["bâton élevé","high-sticking"],["le protège-cou","the neck guard"],["l’aiguisage","skate sharpening"],["le ruban","tape"],["la surfaceuse","the Zamboni (ice resurfacer)"]];
+  var tb=document.querySelector('#lex tbody');
+  lex.forEach(function(r){var tr=document.createElement('tr');tr.innerHTML='<td>'+r[0]+'</td><td>'+r[1]+'</td>';tb.appendChild(tr)});
+  document.getElementById('lexFilter').addEventListener('input',function(e){var q=e.target.value.toLowerCase();
+    tb.querySelectorAll('tr').forEach(function(tr){tr.style.display=tr.textContent.toLowerCase().indexOf(q)>-1?'':'none'})});
+
+  // Goals
+  var goals=[
+    {c:["Patin","Skating"],i:[["Arrêt complet des deux côtés","Full stop on both sides"],["Croisés avant dans les deux sens","Forward crossovers both ways"],["Croisés arrière","Backward crossovers"],["Pivot avant → arrière","Forward → backward pivot"],["Virage serré autour d’un point","Tight turn around a dot"]]},
+    {c:["Rondelle","Puck"],i:[["Maniement tête haute","Stickhandling head up"],["Passe du coup droit précise","Accurate forehand pass"],["Passe du revers","Backhand pass"],["Recevoir une passe dans le patin","Receive a pass off the skate"]]},
+    {c:["Tirs","Shooting"],i:[["Lancer du poignet dans le filet 7/10","Wrist shot on net 7/10"],["Lancer du revers","Backhand shot"],["Tir rapide sur réception","Quick release off a pass"]]},
+    {c:["Jeu","Game sense"],i:[["Épaule-check avant chaque réception","Shoulder check before every pass"],["Je connais ma position en sortie de zone","I know my breakout spot"],["Je parle sur la glace","I talk on the ice"]]},
+    {c:["Tête et corps","Mind & body"],i:[["J’ai ma routine d’avant-match","I have a pre-game routine"],["Je fais mon « reset » après une erreur","I do my reset after a mistake"],["8 h de sommeil avant les matchs","8+ hours of sleep before games"],["Hors glace 3 fois cette semaine","Off-ice 3 times this week"]]}
+  ];
+  var state={};try{state=JSON.parse(store('hfr-goals')||'{}')||{}}catch(e){state={}}
+  function renderGoals(){
+    var L=root.getAttribute('data-lang')==='en'?1:0,box=document.getElementById('goalList'),tot=0,done=0;
+    box.innerHTML='';
+    goals.forEach(function(g,gi){
+      var h=document.createElement('h3');h.className='cat';h.textContent=g.c[L];box.appendChild(h);
+      g.i.forEach(function(it,ii){var id='g'+gi+'_'+ii;tot++;if(state[id])done++;
+        var lab=document.createElement('label');lab.className='goal'+(state[id]?' done':'');
+        var cb=document.createElement('input');cb.type='checkbox';cb.checked=!!state[id];
+        cb.onchange=function(){state[id]=cb.checked;store('hfr-goals',JSON.stringify(state));renderGoals()};
+        var sp=document.createElement('span');sp.textContent=it[L];
+        lab.appendChild(cb);lab.appendChild(sp);box.appendChild(lab)})});
+    document.getElementById('meterBar').style.width=(tot?done/tot*100:0)+'%';
+    document.getElementById('meterTxt').textContent=L?(done+' of '+tot+' skills mastered'):(done+' habiletés maîtrisées sur '+tot);
+  }
+  document.getElementById('resetGoals').onclick=function(){state={};store('hfr-goals','{}');renderGoals()};
+
+  // Skill tree
+  var LV=[["Fondations","Foundations"],["Base solide","Solid base"],["Combinaisons","Combinations"],["Vitesse et pression","Speed and pressure"],["Expertise","Expertise"]];
+  var TREE=[
+   {n:["Patin","Skating"],l:[["Posture, poussée complète, arrêt chasse-neige, se relever vite","Stance, full stride, snowplow stop, getting up fast"],["Arrêt complet des 2 côtés, croisés avant dans les 2 sens, C-cuts arrière","Full stop both sides, forward crossovers both ways, backward C-cuts"],["Croisés arrière, pivots, virages serrés, départ explosif","Backward crossovers, pivots, tight turns, explosive start"],["Transitions à pleine vitesse, mohawk, arrêts sur un pied, changement de rythme","Full-speed transitions, mohawk, one-foot stops, change of pace"],["Tout cela avec la rondelle et sous pression, sans y penser","All of it with the puck and under pressure, without thinking"]]},
+   {n:["Rondelle","Puck"],l:[["Tenue du bâton, maniement sur place","Stick grip, stationary stickhandling"],["Maniement en patinant, tête haute, passe et réception du coup droit","Stickhandling while skating, head up, forehand pass and catch"],["Revers, passe en mouvement, recevoir dans le patin, protéger avec le corps","Backhand, passing on the move, receiving off the skate, protecting with the body"],["Feintes, passe sous pression, passe soulevée","Dekes, passing under pressure, saucer pass"],["Battre une adversaire 1c1, passes par anticipation, créer du temps","Beating a player 1-on-1, anticipation passes, creating time"]]},
+   {n:["Tir","Shooting"],l:[["Lancer du poignet sur place, transfert du poids","Stationary wrist shot, weight transfer"],["Lancer en mouvement, viser bas, revers simple","Shooting in motion, aiming low, basic backhand"],["Relâche rapide, tir sur réception, revers haut","Quick release, one-timer-style catch and shoot, high backhand"],["Tir dans le trafic, déviations, retours, lancer frappé","Shooting through traffic, tips, rebounds, slapshot"],["Choisir le tir selon la gardienne, tirer en déséquilibre","Picking the shot based on the goalie, shooting off balance"]]},
+   {n:["Sens du jeu","Hockey sense"],l:[["Connaître sa position, la patinoire et les règles","Knowing her position, the rink and the rules"],["Épaule-check, bâton sur la glace, soutien près de la rondelle","Shoulder check, stick on the ice, support near the puck"],["Sortie de zone, échec avant 1-2-2, protéger l’enclave","Breakout, 1-2-2 forecheck, protecting the slot"],["Lire les surnombres (2c1, 3c2), anticiper les revirements, unités spéciales","Reading odd-man rushes (2-on-1, 3-on-2), anticipating turnovers, special teams"],["Diriger le jeu, s’adapter à l’adversaire, leader sur la glace","Running the play, adapting to opponents, on-ice leadership"]]},
+   {n:["Physique","Body"],l:[["Coordination, multisport, mobilité","Coordination, multiple sports, mobility"],["Force avec le poids du corps, tronc, agilité","Bodyweight strength, core, agility"],["Pliométrie de base, équilibre sur une jambe, endurance","Basic plyometrics, single-leg balance, endurance"],["Puissance (sauts, sprints), prévention des blessures","Power (jumps, sprints), injury prevention"],["Plus tard (vers 16 ans) : musculation encadrée, plan annuel","Later (around 16): supervised weight training, yearly plan"]]},
+   {n:["Mental","Mind"],l:[["Plaisir, effort, écoute","Fun, effort, listening"],["Reset après une erreur, respiration","Reset after mistakes, breathing"],["Routine d’avant-match, objectifs d’effort","Pre-game routine, effort goals"],["Visualisation, gérer la pression, confiance","Visualisation, handling pressure, confidence"],["Leadership, résilience, faire grandir les coéquipières","Leadership, resilience, lifting teammates"]]}
+  ];
+  function renderTree(){var L=root.getAttribute('data-lang')==='en'?1:0,t=document.getElementById('tree');if(!t)return;
+    t.innerHTML=TREE.map(function(b,bi){return '<details'+(bi===0?' open':'')+'><summary>'+b.n[L]+'</summary><div class="in"><ol class="ladder">'+b.l.map(function(x,i){return '<li><b>'+LV[i][L]+'</b><span>'+x[L]+'</span></li>'}).join('')+'</ol></div></details>'}).join('');}
+
+  // Player assessment
+  var ES=[
+   ["Vitesse en ligne droite","Straight-line speed","Arrêts-départs ligne à ligne; poussée complète.","Line-to-line stops and starts; full-extension stride.","Première à l’échec avant, échappées, repli défensif.","First forechecker, breakaways, backchecking."],
+   ["Agilité et virages","Agility and turns","Huit autour des cercles; virages serrés autour des points.","Figure 8s around circles; tight turns around the dots.","Se libérer en zone offensive, petits espaces.","Escaping pressure in the offensive zone, tight spaces."],
+   ["Patin arrière","Backward skating","C-cuts arrière d’une ligne bleue à l’autre; croisés arrière.","Backward C-cuts blue line to blue line; backward crossovers.","En défense : suivre l’attaquante, défendre les 2c1.","On defence: gap control, defending 2-on-1s."],
+   ["Arrêts et transitions","Stops and transitions","Arrêts des 2 côtés; pivots au sifflet.","Stops on both sides; pivots on the whistle.","Couper les attaques en changeant de direction.","Shutting down rushes by changing direction."],
+   ["Maniement de rondelle","Puck handling","10 minutes par jour avec une balle à la maison, tête haute.","10 minutes a day with a ball at home, head up.","Porter la rondelle en zone neutre, gagner du temps.","Carrying the puck through the neutral zone, buying time."],
+   ["Passes","Passing","Passes contre un mur à la maison; exercice donne-et-va.","Wall passes at home; give-and-go drill.","Centre, sortie de zone, avantage numérique.","Centre, breakouts, power play."],
+   ["Réception","Receiving","Recevoir des passes difficiles (dans le patin, au revers).","Receiving tough passes (off the skate, on the backhand).","Cible fiable sur la bande en sortie de zone.","Reliable target on the boards in breakouts."],
+   ["Tir","Shooting","50 lancers par jour, relâche rapide, viser les coins.","50 shots a day, quick release, pick corners.","Enclave ou pointe en avantage numérique.","Slot or point on the power play."],
+   ["Positionnement","Positioning","Regarder des matchs; revoir les situations au tableau avec le coach.","Watch games; go over situations on the whiteboard with the coach.","Désavantage numérique, situations défensives.","Penalty kill, defensive situations."],
+   ["Batailles et compétitivité","Battles and compete","Petits jeux 1c1 et 2c2 dans les coins.","1v1 and 2v2 corner games.","Devant le filet, récupération de rondelles.","Net front, puck retrieval."],
+   ["Communication","Communication","Un appel obligatoire à chaque présence (« Seule! »).","One call every shift (“Open!”).","Défense : diriger le jeu devant elle.","Defence: directing the play in front of her."],
+   ["Attitude et écoute","Attitude and coachability","Un objectif d’effort par pratique; reset après une erreur.","One effort goal per practice; reset after a mistake.","Rôle de leader, exemple pour l’équipe.","Leadership role, example for the team."]
+  ];
+  var ev={players:{},cur:''};try{var p=JSON.parse(store('hfr-eval')||'null');if(p&&p.players)ev=p}catch(e){}
+  function saveEv(){store('hfr-eval',JSON.stringify(ev))}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  var delArmed=false;
+  function renderEval(){
+    var app=document.getElementById('evalApp');if(!app)return;
+    var L=root.getAttribute('data-lang')==='en'?1:0,names=Object.keys(ev.players);
+    if(names.indexOf(ev.cur)<0)ev.cur=names[0]||'';
+    var h='<div class="evalbar"><input id="evNew" type="text" maxlength="30" placeholder="'+(L?'Player name or number':'Nom ou numéro de la joueuse')+'"><button id="evAdd" class="btn">'+(L?'Add player':'Ajouter')+'</button></div>';
+    if(!names.length){app.innerHTML=h+'<p style="color:var(--muted)">'+(L?'Add a player to start her profile.':'Ajoute une joueuse pour commencer son profil.')+'</p>';bindEv();return}
+    h+='<div class="evalbar"><select id="evSel" aria-label="'+(L?'Player':'Joueuse')+'">'+names.map(function(n){return '<option'+(n===ev.cur?' selected':'')+'>'+esc(n)+'</option>'}).join('')+'</select><button id="evDel" class="btn ghost">'+(delArmed?(L?'Tap again to delete':'Toucher encore pour supprimer'):(L?'Delete':'Supprimer'))+'</button></div>';
+    var r=ev.players[ev.cur];
+    h+='<div class="box">'+ES.map(function(s,i){var b='';for(var v=1;v<=5;v++)b+='<button class="rate" data-i="'+i+'" data-v="'+v+'" aria-pressed="'+(r[i]===v)+'" aria-label="'+s[L]+' '+v+'/5">'+v+'</button>';return '<div class="skillrow"><span>'+s[L]+'</span><div class="rates">'+b+'</div></div>'}).join('')+'</div>';
+    var rated=ES.map(function(s,i){return {i:i,v:r[i]}}).filter(function(x){return x.v});
+    var st=rated.filter(function(x){return x.v>=4}).sort(function(a,b){return b.v-a.v}).slice(0,3);
+    var wk=rated.filter(function(x){return x.v<=3}).sort(function(a,b){return a.v-b.v}).slice(0,2);
+    h+='<div class="res"><h3>'+(L?'Strengths to use':'Forces à utiliser')+'</h3>';
+    h+=st.length?st.map(function(x){return '<div class="resitem good"><b>'+ES[x.i][L]+' ('+x.v+'/5)</b><span>'+ES[x.i][4+L]+'</span></div>'}).join(''):'<p style="color:var(--muted)">'+(L?'Rate a skill 4 or 5 to see it here.':'Note une habileté 4 ou 5 pour la voir ici.')+'</p>';
+    h+='<h3>'+(L?'The 2 priorities':'Les 2 priorités')+'</h3>';
+    h+=wk.length?wk.map(function(x){return '<div class="resitem work"><b>'+ES[x.i][L]+' ('+x.v+'/5)</b><span>'+ES[x.i][2+L]+'</span></div>'}).join(''):'<p style="color:var(--muted)">'+(L?'Skills rated 3 or less will appear here.':'Les habiletés notées 3 ou moins apparaîtront ici.')+'</p>';
+    if(rated.length<ES.length)h+='<p style="color:var(--muted)">'+(rated.length+'/'+ES.length)+(L?' skills rated.':' habiletés notées.')+'</p>';
+    app.innerHTML=h+'</div>';bindEv();
+  }
+  function bindEv(){
+    var add=function(){var i=document.getElementById('evNew'),n=i.value.trim();if(!n)return;if(!ev.players[n])ev.players[n]={};ev.cur=n;delArmed=false;saveEv();renderEval()};
+    document.getElementById('evAdd').onclick=add;
+    document.getElementById('evNew').onkeydown=function(e){if(e.key==='Enter')add()};
+    var sel=document.getElementById('evSel');if(sel)sel.onchange=function(){ev.cur=sel.value;delArmed=false;saveEv();renderEval()};
+    var del=document.getElementById('evDel');if(del)del.onclick=function(){if(!delArmed){delArmed=true;renderEval();return}delete ev.players[ev.cur];ev.cur='';delArmed=false;saveEv();renderEval()};
+    document.querySelectorAll('#evalApp .rate').forEach(function(b){b.onclick=function(){var r=ev.players[ev.cur],i=+b.dataset.i,v=+b.dataset.v;if(r[i]===v)delete r[i];else r[i]=v;saveEv();renderEval()}});
+  }
+
+  // Locker room
+  var MSG=[
+   ['On ne contrôle pas le pointage. On contrôle notre effort, notre attitude et notre prochaine présence.','We don’t control the score. We control our effort, our attitude and our next shift.'],
+   ['Une équipe qui se parle sur la glace joue toujours avec une joueuse de plus.','A team that talks on the ice always plays with one extra player.'],
+   ['Gagne ta bataille. Juste la prochaine. Puis la suivante.','Win your battle. Just the next one. Then the one after.'],
+   ['Une erreur, ça veut dire que tu essaies. Reset, et on repart.','A mistake means you’re trying. Reset, and go again.'],
+   ['La rondelle va plus vite que n’importe quelle patineuse : fais-la circuler.','The puck is faster than any skater: move it.'],
+   ['Chaque pratique, 1 % meilleure. En une saison, ça change tout.','1% better every practice. Over a season, that changes everything.'],
+   ['On revient en défense plus vite qu’on attaque. C’est là qu’on gagne les matchs serrés.','We get back on defence faster than we attack. That’s where close games are won.'],
+   ['Sois la coéquipière que tu aimerais avoir.','Be the teammate you’d want to have.'],
+   ['Tête haute, bâton sur la glace, jambes qui bougent.','Head up, stick on the ice, legs moving.'],
+   ['La troisième période appartient à l’équipe la mieux préparée. On est prêtes.','The third period belongs to the best-prepared team. We’re ready.'],
+   ['Personne ne joue pour elle-même. On joue pour le chandail.','Nobody plays for herself. We play for the jersey.'],
+   ['La confiance se construit à la pratique. Elle se montre au match.','Confidence is built at practice. It shows up in games.']
+  ];
+  var KW=[['Ensemble','Together'],['Vitesse','Speed'],['Courage','Courage'],['Focus','Focus'],['Confiance','Confidence'],['Effort','Effort'],['Fierté','Pride'],['Intensité','Intensity']];
+  var KEYS=[
+   ['🏃','Premières sur la rondelle','First to the puck'],['🗣️','On se parle','We talk'],['🎯','On lance au filet','We shoot on net'],['🛡️','On protège l’enclave','We protect the slot'],['⚡','Présences courtes','Short shifts'],['🔁','Reset après chaque erreur','Reset after every mistake'],['🥅','Une joueuse devant le filet','Someone at the net front'],['🧠','Épaule-check avant de recevoir','Shoulder check before receiving'],['🤝','On sort la rondelle par la bande','Puck out along the boards'],['🔥','On gagne les coins','We win the corners']
+  ];
+  var BOOST=[
+   ['Tu n’as pas besoin d’être parfaite. Juste d’être à fond.','You don’t need to be perfect. Just all in.'],
+   ['Les jambes se fatiguent. Le cœur, non.','Legs get tired. Heart doesn’t.'],
+   ['La prochaine présence est une nouvelle chance.','The next shift is a fresh start.'],
+   ['Chaque arrêt-départ à la pratique, c’était pour ce moment-ci.','Every stop-and-start at practice was for this moment.'],
+   ['Respire. Tu sais quoi faire.','Breathe. You know what to do.'],
+   ['Une coéquipière a besoin de ton énergie. Donne-la.','A teammate needs your energy. Give it.'],
+   ['Petite, rapide et intelligente, ça bat grande et lente.','Small, quick and smart beats big and slow.'],
+   ['Tu peux être nerveuse et y aller quand même.','You can be nervous and go anyway.'],
+   ['Fière de ton chandail. Fière de ton équipe.','Proud of the jersey. Proud of the team.'],
+   ['Le plaisir, c’est aussi une stratégie gagnante.','Having fun is a winning strategy too.']
+  ];
+  var PL=[
+   {t:['Sortie de zone','Breakout'],pts:[['La défenseure récupère, tête haute.','The defender retrieves, head up.'],['Passe à l’ailière sur la bande.','Pass to the winger on the boards.'],['La centre arrive en soutien au milieu.','The centre supports through the middle.']],
+    us:[[30,95,'D'],[70,125,'D'],[78,20,'A'],[82,75,'C'],[150,125,'A']],them:[],puck:[38,100],
+    ar:[[34,92,74,28,1],[88,20,150,20,0],[90,72,150,55,0],[158,124,212,110,0]]},
+   {t:['Échec avant 1-2-2','1-2-2 forecheck'],pts:[['Une seule joueuse met la pression.','One player pressures the puck.'],['Deux coupent les passes le long des bandes.','Two take away passes along the boards.'],['Les défenseures tiennent la ligne bleue.','The defence holds the blue line.']],
+    us:[[240,58,'C'],[215,25,'A'],[215,122,'A'],[185,45,'D'],[185,105,'D']],them:[[272,45],[262,112]],puck:[278,50],
+    ar:[[246,54,265,48,0]]},
+   {t:['Tir et retour','Shot and rebound'],pts:[['Tir bas de la pointe.','Low shot from the point.'],['Une joueuse fait écran devant la gardienne.','One player screens the goalie.'],['Une autre arrive pour le retour.','Another crashes for the rebound.']],
+    us:[[200,30,'D'],[262,88,'A'],[235,122,'C'],[228,40,'A']],them:[[250,60]],puck:[206,36],
+    ar:[[208,36,280,74,1],[242,116,262,100,0]]},
+   {t:['Désavantage : la boîte','Penalty kill: the box'],pts:[['Une boîte compacte.','A tight box.'],['On protège le centre.','Protect the middle.'],['On dégage dès qu’on peut.','Clear it whenever you can.']],
+    us:[[45,52,'D'],[45,98,'D'],[82,48,'A'],[82,102,'C']],them:[[100,28],[100,122],[30,25],[65,75]],puck:[106,30],
+    ar:[]}
+  ];
+  function wkNum(){return Math.max(0,Math.floor((Date.now()-Date.UTC(2026,0,5))/6048e5))}
+  var boostI=Math.floor(Math.random()*BOOST.length),playI=null;
+  function playSVG(p,L){
+    var s='<svg viewBox="0 0 300 150" role="img" aria-label="'+p.t[L]+'"><defs><marker id="lkah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F2A900"/></marker></defs>';
+    s+='<rect x="3" y="3" width="294" height="144" rx="36" fill="#F7FBFF" stroke="#14234B" stroke-width="2"/>';
+    s+='<line x1="20" y1="8" x2="20" y2="142" stroke="#C8323C"/><line x1="280" y1="8" x2="280" y2="142" stroke="#C8323C"/>';
+    s+='<line x1="105" y1="3" x2="105" y2="147" stroke="#2E8FD6" stroke-width="4"/><line x1="195" y1="3" x2="195" y2="147" stroke="#2E8FD6" stroke-width="4"/><line x1="150" y1="3" x2="150" y2="147" stroke="#C8323C" stroke-width="3"/>';
+    [[55,40],[55,110],[245,40],[245,110]].forEach(function(c){s+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="16" fill="none" stroke="#C8323C" stroke-width="1.2"/>'});
+    s+='<circle cx="150" cy="75" r="18" fill="none" stroke="#2E8FD6" stroke-width="1.2"/><rect x="13" y="67" width="7" height="16" fill="none" stroke="#14234B" stroke-width="1.5"/><rect x="280" y="67" width="7" height="16" fill="none" stroke="#14234B" stroke-width="1.5"/>';
+    p.ar.forEach(function(a){s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+a[2]+'" y2="'+a[3]+'" stroke="#F2A900" stroke-width="2.5"'+(a[4]?' stroke-dasharray="5 4"':'')+' marker-end="url(#lkah)"/>'});
+    p.them.forEach(function(t){s+='<path d="M'+(t[0]-5)+' '+(t[1]-5)+' L'+(t[0]+5)+' '+(t[1]+5)+' M'+(t[0]+5)+' '+(t[1]-5)+' L'+(t[0]-5)+' '+(t[1]+5)+'" stroke="#C8323C" stroke-width="2.5"/>'});
+    p.us.forEach(function(u){var lab=(u[2]==='A'&&L)?'W':u[2];s+='<circle cx="'+u[0]+'" cy="'+u[1]+'" r="9" fill="#2E8FD6" stroke="#fff" stroke-width="1.5"/><text x="'+u[0]+'" y="'+(u[1]+3.5)+'" font-size="10" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">'+lab+'</text>'});
+    if(p.puck)s+='<circle cx="'+p.puck[0]+'" cy="'+p.puck[1]+'" r="3.5" fill="#111"/>';
+    return s+'</svg>';
+  }
+  function renderPlay(){var L=root.getAttribute('data-lang')==='en'?1:0,p=PL[playI];
+    document.querySelectorAll('#lkTabs button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.p===playI)});
+    document.getElementById('lkPlay').innerHTML='<div class="rinkwrap">'+playSVG(p,L)+'</div><div class="legend"><span><i class="dot"></i>'+(L?'Us':'Nous')+'</span><span><i class="xx">✕</i>'+(L?'Opponent':'Adversaire')+'</span><span><i class="ln"></i>'+(L?'Skate':'Patine')+'</span><span><i class="ln dash"></i>'+(L?'Pass / shot':'Passe / tir')+'</span></div><ul class="clean">'+p.pts.map(function(x){return '<li>'+x[L]+'</li>'}).join('')+'</ul>';}
+  function renderLocker(){
+    if(!document.getElementById('lkMsg'))return;
+    var L=root.getAttribute('data-lang')==='en'?1:0,w=wkNum(),m=MSG[w%MSG.length][L];
+    document.getElementById('lkMsg').textContent=m;document.getElementById('homeMsg').textContent=m;
+    document.getElementById('lkWord').textContent=KW[w%KW.length][L];
+    var k='';for(var i=0;i<3;i++){var x=KEYS[(w*3+i)%KEYS.length];k+='<div class="key"><span class="ic">'+x[0]+'</span><b>'+x[1+L]+'</b></div>'}
+    document.getElementById('lkKeys').innerHTML=k;
+    if(playI===null)playI=w%PL.length;
+    document.getElementById('lkTabs').innerHTML=PL.map(function(p,i){return '<button data-p="'+i+'">'+p.t[L]+'</button>'}).join('');
+    renderPlay();
+    document.getElementById('lkBoost').textContent=BOOST[boostI][L];
+  }
+  document.getElementById('lkTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;playI=+b.dataset.p;renderPlay()});
+  document.getElementById('lkBoostBtn').onclick=function(){boostI=(boostI+1+Math.floor(Math.random()*(BOOST.length-1)))%BOOST.length;document.getElementById('lkBoost').textContent=BOOST[boostI][root.getAttribute('data-lang')==='en'?1:0]};
+
+  var saved=store('hfr-lang');setLang(saved==='en'?'en':'fr');route();
+})();
+</script>
+</body>
+</html>
+
+</body></html>
